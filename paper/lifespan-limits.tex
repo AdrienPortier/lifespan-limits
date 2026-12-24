@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor,framed}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17, illustration/.style={
+  width=7.6cm, height=5.6cm, axis lines=left, axis line style={black!45,-}, tick style={black!45},
+  grid=major, major grid style={black!10, line width=.4pt}, scaled ticks=false,
+  tick label style={font=\footnotesize, /pgf/number format/fixed}, label style={font=\small}, title style={font=\small},
+  legend style={draw=none, fill=none, font=\footnotesize}, legend cell align=left}}
+\definecolor{seriesone}{HTML}{257DE0}
+\definecolor{seriestwo}{HTML}{F47230}
+\definecolor{seriesthree}{HTML}{00B894}
+\tikzset{series/.style={line width=1.1pt, line join=round, line cap=round}, reference/.style={black!60, line width=.8pt, dash pattern=on 4pt off 2.7pt}}
+\usepackage{hyperref}
+
+\definecolor{linkcolor}{HTML}{0F4F9E}
+\hypersetup{
+  colorlinks=true, linkcolor=linkcolor, citecolor=linkcolor, urlcolor=linkcolor,
+  pdfauthor={Adrien Portier},
+  pdftitle={The Distribution of Individual Lifespan Limits from Population Mortality: Exact Inversion and Sharp Bounds}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% Intervals: [a,b] closed, ]a,b[ open.
+\newcommand{\oointerval}[2]{\mathopen{]}#1,#2\mathclose{[}}
+\newcommand{\cointerval}[2]{\mathopen{[}#1,#2\mathclose{[}}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\EE}{\mathrm{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\defeq}{\triangleq}
+\newcommand{\Fb}{\overline F}
+\newcommand{\eps}{\varepsilon}
+
+\setlength{\emergencystretch}{2em}
+
+\newenvironment{mainresult}
+  {\def\FrameCommand{{\color{black!60}\vrule width 1.2pt}\hspace{9pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
+
+\newcommand{\ocinterval}[2]{\mathopen{]}#1,#2\mathclose{]}}
+\newcommand{\ind}[1]{\mathbf 1_{#1}}
+
+\title{The Distribution of Individual Lifespan Limits\\ from Population Mortality: Exact Inversion and Sharp Bounds}
+\author{Adrien Portier\thanks{Email: \href{mailto:portier.adrien@outlook.com}{portier.adrien@outlook.com}.}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Statistical work on the limit of the human lifespan estimates the endpoint of the distribution of lifetimes in a population. If the limits differ between persons, this endpoint is only the largest individual limit. We study what the mortality of the population says about the distribution of the individual limits. If the remaining lifetime of a person with the limit $\omega$ has the survival function $(1-t/\omega)^a$, then the distribution of the limits is uniquely determined by the population and by the exponent $a$. For a population with a constant force of mortality $\lambda$ it is the gamma distribution with the shape $a+1$ and the rate $\lambda$, and for a generalized Pareto population with a finite endpoint it is a scaled beta distribution. So a population without a limit is compatible with a finite limit for every person, and no statistical test based on lifetimes can distinguish this from persons without limits. Without a parametric assumption, if the density of the remaining lifetime of each person is nonincreasing, the proportion of the persons whose limit exceeds $x$ is at least $S(x)+x f(x)$, where $S$ and $f$ are the survival function and the density of the population. This bound is attained for every such population.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Limit of the human lifespan, mortality at high ages, heterogeneity, mortality plateau, generalized Pareto distribution, Williamson transform, multiply monotone function.
+
+\noindent\textbf{MSC 2020.} 62P05; 62N99; 60E05; 91D20.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+
+Is there a limit of the human lifespan? Rootz\'en and Zholud~\cite{RootzenZholud2017} and Barbi, Lagona, Marsili, Vaupel, and Wachter~\cite{Barbi2018} found an approximately constant force of mortality at very high ages, which speaks against a limit. Einmahl, Einmahl, and de~Haan~\cite{Einmahl2019} found a finite endpoint for Dutch data. The review~\cite{Belzile2022} discusses these results. Robben and Kleinow~\cite{RobbenKleinow2026} estimate endpoints that depend on characteristics such as sex and civil status and differ by several years. But persons with the same observed characteristics also differ. Huang, Maller, Milholland, and Ning~\cite{HuangMaller2021} therefore proposed a model in which every person has a finite limit, and the limits have a distribution in the population. What can be concluded about the individual limits from the mortality of a population?
+
+\subsection{Main results}
+
+\paragraph{Setting.} Let $T\in\oointerval0\infty$ be the remaining lifetime after a threshold age of a randomly chosen person who is alive at this age. The survival function of the population is $S(t)\defeq\PP(T>t)$. Every person has a limit $\Omega\in\ocinterval0\infty$, which is not observed. Given the characteristics of the person, the remaining lifetime has a survival function $s$ with $s(t)=0$ if and only if $t\ge\Omega$. So $S(t)=\EE[s(t)]$. In particular, $\PP(\Omega>x)\ge S(x)$, and if $S$ has a finite endpoint, all individual limits are at most this endpoint.
+
+First we consider for a number $a>0$ the individual survival functions
+\begin{equation}\label{eq:individual}
+s(t)=\Big(1-\frac t\Omega\Big)_+^a,\qquad\Omega<\infty .
+\end{equation}
+The force of mortality is $a/(\Omega-t)$, which increases to infinity at the limit. This is the generalized Pareto distribution with the shape parameter $-1/a$, the general form of the distribution of exceedances near a finite endpoint in extreme value theory. We say that $S$ has a \emph{representation with the exponent $a$} if $S(t)=\EE[(1-t/\Omega)_+^a]$ for a random variable $\Omega\in\oointerval0\infty$. The gamma distribution with the shape $b$ and the rate $1$ is denoted by $\Gamma(b)$, and the beta distribution by $\mathrm{B}(b,c)$.
+
+\begin{mainresult}
+\begin{theorem}[Exact distribution of the limits]\label{thm:exact}
+Let $a>0$.
+\begin{enumerate}
+\item[\textup{(i)}] For every $S$ there is at most one distribution of $\Omega$ that gives a representation with the exponent $a$. It satisfies $\EE[\Omega]=(a+1)\,\EE[T]$.
+\item[\textup{(ii)}] If $S(t)=\EE[e^{-\Lambda t}]$ for a random variable $\Lambda>0$, then a representation exists for every $a>0$, and $\Omega$ has the distribution of $Y/\Lambda$, where $Y$ has the distribution $\Gamma(a+1)$ and is independent of $\Lambda$. In particular, for $S(t)=e^{-\lambda t}$ the limits have the gamma distribution with the shape $a+1$ and the rate $\lambda$, and for every age $x$ the remaining limits $\Omega-x$ of the persons who are alive at $x$ have the same gamma distribution.
+\item[\textup{(iii)}] If $S(t)=(1-t/\tau)_+^A$ with $\tau,A>0$, then a representation exists if and only if $a\le A$. For $a<A$, $\Omega/\tau$ has the distribution $\mathrm B(a+1,A-a)$, and
+\begin{equation}\label{eq:mean}
+\EE[\Omega]=\frac{a+1}{A+1}\,\tau .
+\end{equation}
+\item[\textup{(iv)}] If $S$ has a representation with the exponent $a$ and the limit $\Omega_a$, then it has one for every $a'\in\oointerval0a$, and $\Omega_{a'}$ has the distribution of $\Omega_aY'$, where $Y'$ has the distribution $\mathrm B(a'+1,a-a')$ and is independent of $\Omega_a$. So $\Omega_{a'}$ is stochastically smaller than $\Omega_a$.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+By (iii), an estimated endpoint $\tau$ of a population or of a group with common characteristics is the largest individual limit, and the average limit can be much smaller. The exponent $A=-1/\xi$ of the population, where $\xi<0$ is the shape parameter, is larger than the exponent $a$ of the individuals. By (ii), a plateau of the force of mortality and even the absence of a limit in the population do not contradict finite limits of all persons. In this case the lifetimes contain no information on the existence of the limits.
+
+\begin{mainresult}
+\begin{corollary}[No test]\label{cor:test}
+Let $S(t)=\EE[e^{-\Lambda t}]$ with $\Lambda>0$, and let $a>0$. Consider two populations: in the first one every person has a constant force of mortality with the distribution of $\Lambda$, so that nobody has a limit; in the second one every person has a finite limit with the distribution of $Y/\Lambda$ and the survival function~\eqref{eq:individual}. For every sample size the observed lifetimes of independent persons have the same distribution in both populations. So every test for the existence of individual limits rejects with the same probability in both populations.
+\end{corollary}
+\end{mainresult}
+
+This also holds for censored or truncated lifetimes if the censoring does not depend on the limit. The second question is what can be said without the assumption~\eqref{eq:individual}. For an integer $k\ge1$ a function $s$ on $\oointerval0\infty$ is called $(k+1)$-\emph{monotone} if it has derivatives up to the order $k-1$, the functions $(-1)^js^{(j)}$, $0\le j\le k-1$, are nonnegative, nonincreasing, and convex. For $k=1$ this means that $s$ is nonincreasing and convex, that is, that the density of the remaining lifetime is nonincreasing. If the force of mortality $\mu$ of a person is differentiable, this is the condition $\mu'\le\mu^2$. So the force of mortality may increase, but not too fast in comparison with its level. The functions~\eqref{eq:individual} are $(k+1)$-monotone if $a\ge k$.
+
+\begin{mainresult}
+\begin{theorem}[Sharp lower bound]\label{thm:bound}
+Let $k\ge1$ be an integer, and suppose that the individual survival functions $s$ are $(k+1)$-monotone; otherwise they are arbitrary and may differ from person to person. Then for $x>0$
+\begin{equation}\label{eq:bound}
+\PP(\Omega>x)\ \ge\ \sum_{j=0}^k\frac{(-x)^j}{j!}\,S^{(j)}(x),
+\end{equation}
+where $S^{(k)}$ is the right-hand derivative. For every possible $S$ there is a population of persons with $(k+1)$-monotone survival functions for which equality holds for all $x>0$; it is the representation with the exponent $a=k$. Moreover, $\EE[\Omega]\ge(k+1)\,\EE[T]$.
+\end{theorem}
+\end{mainresult}
+
+For $k=1$ let $f$ be the density of $T$ and $\mu=f/S$ the force of mortality of the population. Then
+\begin{equation}\label{eq:k1}
+\PP(\Omega>x)\ge S(x)+x\,f(x)=S(x)\,\big(1+x\,\mu(x)\big),\qquad\EE[\Omega]\ge2\,\EE[T].
+\end{equation}
+So the proportion of the persons who could live longer than $x$ is at least $1+x\mu(x)$ times the proportion of the persons who do so. There is no corresponding upper bound: if $S$ is a mixture of exponential functions, then $\Omega=\infty$ for all persons is possible.
+
+\subsection{Illustration}
+
+The left panel of Figure~\ref{fig:example} shows a population with the constant force of mortality $\lambda=0.7$ per year after the threshold age; the value was chosen for the illustration. For $a=1$ and $a=3$ the mean individual limits are $2.9$ and $5.7$ years after the threshold. The proportion of the persons who survive $10$ years is $0.0009$, and the proportion of the persons whose limit is larger than $10$ years is $0.0073$ for $a=1$ and $0.082$ for $a=3$. The first of these numbers is the lower bound~\eqref{eq:k1}. The right panel shows a population with the limit $\tau=20$ years and $A=10$, that is, with the shape parameter $-0.1$. By~\eqref{eq:mean} the mean individual limit is $3.6$ years for $a=1$, $7.3$ years for $a=3$, and $12.7$ years for $a=6$.
+
+\begin{figure}[ht]
+\centering
+% figure: output of verification/make_figure.py
+\begin{tikzpicture}
+\begin{axis}[illustration, name=left, width=7.6cm, height=6.8cm, title={Population without limit}, xlabel={years $x$ after the threshold}, xmin=0, xmax=14, ymin=0, ymax=1, legend style={at={(0.97,0.97)}, anchor=north east}]
+\addplot[reference] coordinates {(0,1.00000) (0.2,0.86936) (0.4,0.75578) (0.6,0.65705) (0.8,0.57121) (1,0.49659) (1.2,0.43171) (1.4,0.37531) (1.6,0.32628) (1.8,0.28365) (2,0.24660) (2.2,0.21438) (2.4,0.18637) (2.6,0.16203) (2.8,0.14086) (3,0.12246) (3.2,0.10646) (3.4,0.09255) (3.6,0.08046) (3.8,0.06995) (4,0.06081) (4.2,0.05287) (4.4,0.04596) (4.6,0.03996) (4.8,0.03474) (5,0.03020) (5.2,0.02625) (5.4,0.02282) (5.6,0.01984) (5.8,0.01725) (6,0.01500) (6.2,0.01304) (6.4,0.01133) (6.6,0.00985) (6.8,0.00857) (7,0.00745) (7.2,0.00647) (7.4,0.00563) (7.6,0.00489) (7.8,0.00425) (8,0.00370) (8.2,0.00321) (8.4,0.00279) (8.6,0.00243) (8.8,0.00211) (9,0.00184) (9.2,0.00160) (9.4,0.00139) (9.6,0.00121) (9.8,0.00105) (10,0.00091) (10.2,0.00079) (10.4,0.00069) (10.6,0.00060) (10.8,0.00052) (11,0.00045) (11.2,0.00039) (11.4,0.00034) (11.6,0.00030) (11.8,0.00026) (12,0.00022) (12.2,0.00020) (12.4,0.00017) (12.6,0.00015) (12.8,0.00013) (13,0.00011) (13.2,0.00010) (13.4,0.00008) (13.6,0.00007) (13.8,0.00006) (14,0.00006)};
+\addplot[seriesone, series] coordinates {(0,1.00000) (0.2,0.99107) (0.4,0.96740) (0.6,0.93301) (0.8,0.89109) (1,0.84420) (1.2,0.79435) (1.4,0.74312) (1.6,0.69171) (1.8,0.64106) (2,0.59183) (2.2,0.54453) (2.4,0.49948) (2.6,0.45691) (2.8,0.41694) (3,0.37961) (3.2,0.34493) (3.4,0.31282) (3.6,0.28322) (3.8,0.25601) (4,0.23108) (4.2,0.20829) (4.4,0.18751) (4.6,0.16861) (4.8,0.15145) (5,0.13589) (5.2,0.12181) (5.4,0.10909) (5.6,0.09762) (5.8,0.08728) (6,0.07798) (6.2,0.06962) (6.4,0.06211) (6.6,0.05537) (6.8,0.04934) (7,0.04393) (7.2,0.03910) (7.4,0.03478) (7.6,0.03092) (7.8,0.02748) (8,0.02441) (8.2,0.02167) (8.4,0.01923) (8.6,0.01706) (8.8,0.01512) (9,0.01341) (9.2,0.01188) (9.4,0.01052) (9.6,0.00931) (9.8,0.00824) (10,0.00730) (10.2,0.00645) (10.4,0.00571) (10.6,0.00504) (10.8,0.00446) (11,0.00394) (11.2,0.00348) (11.4,0.00307) (11.6,0.00271) (11.8,0.00240) (12,0.00211) (12.2,0.00186) (12.4,0.00165) (12.6,0.00145) (12.8,0.00128) (13,0.00113) (13.2,0.00099) (13.4,0.00088) (13.6,0.00077) (13.8,0.00068) (14,0.00060)};
+\addplot[seriestwo, series] coordinates {(0,1.00000) (0.2,0.99999) (0.4,0.99980) (0.6,0.99907) (0.8,0.99737) (1,0.99425) (1.2,0.98930) (1.4,0.98221) (1.6,0.97276) (1.8,0.96079) (2,0.94627) (2.2,0.92924) (2.4,0.90978) (2.6,0.88806) (2.8,0.86427) (3,0.83864) (3.2,0.81143) (3.4,0.78289) (3.6,0.75329) (3.8,0.72289) (4,0.69194) (4.2,0.66067) (4.4,0.62931) (4.6,0.59807) (4.8,0.56712) (5,0.53663) (5.2,0.50675) (5.4,0.47759) (5.6,0.44925) (5.8,0.42184) (6,0.39540) (6.2,0.37001) (6.4,0.34568) (6.6,0.32246) (6.8,0.30034) (7,0.27934) (7.2,0.25946) (7.4,0.24066) (7.6,0.22294) (7.8,0.20627) (8,0.19062) (8.2,0.17596) (8.4,0.16224) (8.6,0.14943) (8.8,0.13749) (9,0.12637) (9.2,0.11605) (9.4,0.10646) (9.6,0.09758) (9.8,0.08936) (10,0.08177) (10.2,0.07475) (10.4,0.06829) (10.6,0.06233) (10.8,0.05685) (11,0.05182) (11.2,0.04720) (11.4,0.04296) (11.6,0.03907) (11.8,0.03551) (12,0.03226) (12.2,0.02929) (12.4,0.02657) (12.6,0.02409) (12.8,0.02183) (13,0.01978) (13.2,0.01790) (13.4,0.01620) (13.6,0.01465) (13.8,0.01324) (14,0.01196)};
+\addplot[seriesthree, series] coordinates {(0,1.00000) (0.2,1.00000) (0.4,1.00000) (0.6,1.00000) (0.8,1.00000) (1,1.00000) (1.2,1.00000) (1.4,1.00000) (1.6,1.00000) (1.8,0.99999) (2,0.99998) (2.2,0.99997) (2.4,0.99993) (2.6,0.99988) (2.8,0.99979) (3,0.99966) (3.2,0.99947) (3.4,0.99919) (3.6,0.99880) (3.8,0.99827) (4,0.99757) (4.2,0.99666) (4.4,0.99550) (4.6,0.99406) (4.8,0.99228) (5,0.99013) (5.2,0.98755) (5.4,0.98449) (5.6,0.98092) (5.8,0.97680) (6,0.97207) (6.2,0.96670) (6.4,0.96066) (6.6,0.95392) (6.8,0.94645) (7,0.93824) (7.2,0.92926) (7.4,0.91952) (7.6,0.90900) (7.8,0.89772) (8,0.88568) (8.2,0.87289) (8.4,0.85938) (8.6,0.84517) (8.8,0.83028) (9,0.81477) (9.2,0.79865) (9.4,0.78198) (9.6,0.76480) (9.8,0.74715) (10,0.72909) (10.2,0.71066) (10.4,0.69192) (10.6,0.67292) (10.8,0.65371) (11,0.63434) (11.2,0.61487) (11.4,0.59534) (11.6,0.57580) (11.8,0.55631) (12,0.53689) (12.2,0.51761) (12.4,0.49850) (12.6,0.47959) (12.8,0.46093) (13,0.44255) (13.2,0.42448) (13.4,0.40674) (13.6,0.38936) (13.8,0.37237) (14,0.35578)};
+\legend{$S(x)$, $a=1$, $a=3$, $a=8$}
+\end{axis}
+\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=2mm, width=7.6cm, height=6.8cm, title={Population with the limit $20$}, xlabel={years $x$ after the threshold}, xmin=0, xmax=20, ymin=0, ymax=1, legend style={at={(0.97,0.97)}, anchor=north east}]
+\addplot[reference] coordinates {(0,1.00000) (0.25,0.88180) (0.5,0.77633) (0.75,0.68235) (1,0.59874) (1.25,0.52446) (1.5,0.45858) (1.75,0.40025) (2,0.34868) (2.25,0.30317) (2.5,0.26308) (2.75,0.22782) (3,0.19687) (3.25,0.16976) (3.5,0.14606) (3.75,0.12538) (4,0.10737) (4.25,0.09173) (4.5,0.07817) (4.75,0.06644) (5,0.05631) (5.25,0.04760) (5.5,0.04012) (5.75,0.03372) (6,0.02825) (6.25,0.02359) (6.5,0.01964) (6.75,0.01629) (7,0.01346) (7.25,0.01109) (7.5,0.00909) (7.75,0.00743) (8,0.00605) (8.25,0.00490) (8.5,0.00395) (8.75,0.00317) (9,0.00253) (9.25,0.00201) (9.5,0.00159) (9.75,0.00125) (10,0.00098) (10.25,0.00076) (10.5,0.00058) (10.75,0.00045) (11,0.00034) (11.25,0.00026) (11.5,0.00019) (11.75,0.00014) (12,0.00010) (12.25,0.00008) (12.5,0.00005) (12.75,0.00004) (13,0.00003) (13.25,0.00002) (13.5,0.00001) (13.75,0.00001) (14,0.00001) (14.25,0.00000) (14.5,0.00000) (14.75,0.00000) (15,0.00000) (15.25,0.00000) (15.5,0.00000) (15.75,0.00000) (16,0.00000) (16.25,0.00000) (16.5,0.00000) (16.75,0.00000) (17,0.00000) (17.25,0.00000) (17.5,0.00000) (17.75,0.00000) (18,0.00000) (18.25,0.00000) (18.5,0.00000) (18.75,0.00000) (19,0.00000) (19.25,0.00000) (19.5,0.00000) (19.75,0.00000) (20,0.00000)};
+\addplot[seriesone, series] coordinates {(0,1.00000) (0.25,0.99342) (0.5,0.97539) (0.75,0.94820) (1,0.91386) (1.25,0.87410) (1.5,0.83041) (1.75,0.78405) (2,0.73610) (2.25,0.68747) (2.5,0.63890) (2.75,0.59101) (3,0.54430) (3.25,0.49916) (3.5,0.45589) (3.75,0.41472) (4,0.37581) (4.25,0.33925) (4.5,0.30510) (4.75,0.27336) (5,0.24403) (5.25,0.21703) (5.5,0.19231) (5.75,0.16977) (6,0.14931) (6.25,0.13082) (6.5,0.11418) (6.75,0.09926) (7,0.08595) (7.25,0.07413) (7.5,0.06366) (7.75,0.05445) (8,0.04636) (8.25,0.03929) (8.5,0.03315) (8.75,0.02784) (9,0.02326) (9.25,0.01933) (9.5,0.01598) (9.75,0.01314) (10,0.01074) (10.25,0.00873) (10.5,0.00705) (10.75,0.00565) (11,0.00450) (11.25,0.00356) (11.5,0.00279) (11.75,0.00217) (12,0.00168) (12.25,0.00128) (12.5,0.00097) (12.75,0.00073) (13,0.00054) (13.25,0.00040) (13.5,0.00029) (13.75,0.00020) (14,0.00014) (14.25,0.00010) (14.5,0.00007) (14.75,0.00005) (15,0.00003) (15.25,0.00002) (15.5,0.00001) (15.75,0.00001) (16,0.00000) (16.25,0.00000) (16.5,0.00000) (16.75,0.00000) (17,0.00000) (17.25,0.00000) (17.5,0.00000) (17.75,0.00000) (18,0.00000) (18.25,0.00000) (18.5,0.00000) (18.75,0.00000) (19,0.00000) (19.25,0.00000) (19.5,0.00000) (19.75,0.00000) (20,0.00000)};
+\addplot[seriestwo, series] coordinates {(0,1.00000) (0.25,1.00000) (0.5,0.99993) (0.75,0.99965) (1,0.99897) (1.25,0.99764) (1.5,0.99540) (1.75,0.99201) (2,0.98720) (2.25,0.98078) (2.5,0.97254) (2.75,0.96233) (3,0.95003) (3.25,0.93558) (3.5,0.91893) (3.75,0.90010) (4,0.87913) (4.25,0.85609) (4.5,0.83111) (4.75,0.80431) (5,0.77588) (5.25,0.74598) (5.5,0.71483) (5.75,0.68263) (6,0.64961) (6.25,0.61600) (6.5,0.58201) (6.75,0.54789) (7,0.51383) (7.25,0.48005) (7.5,0.44674) (7.75,0.41410) (8,0.38228) (8.25,0.35144) (8.5,0.32171) (8.75,0.29321) (9,0.26604) (9.25,0.24027) (9.5,0.21596) (9.75,0.19315) (10,0.17188) (10.25,0.15214) (10.5,0.13393) (10.75,0.11722) (11,0.10199) (11.25,0.08819) (11.5,0.07577) (11.75,0.06465) (12,0.05476) (12.25,0.04604) (12.5,0.03840) (12.75,0.03175) (13,0.02602) (13.25,0.02112) (13.5,0.01697) (13.75,0.01349) (14,0.01059) (14.25,0.00821) (14.5,0.00628) (14.75,0.00473) (15,0.00351) (15.25,0.00255) (15.5,0.00182) (15.75,0.00127) (16,0.00086) (16.25,0.00057) (16.5,0.00037) (16.75,0.00023) (17,0.00013) (17.25,0.00008) (17.5,0.00004) (17.75,0.00002) (18,0.00001) (18.25,0.00000) (18.5,0.00000) (18.75,0.00000) (19,0.00000) (19.25,0.00000) (19.5,0.00000) (19.75,0.00000) (20,0.00000)};
+\addplot[seriesthree, series] coordinates {(0,1.00000) (0.25,1.00000) (0.5,1.00000) (0.75,1.00000) (1,1.00000) (1.25,1.00000) (1.5,1.00000) (1.75,1.00000) (2,0.99999) (2.25,0.99998) (2.5,0.99996) (2.75,0.99992) (3,0.99987) (3.25,0.99977) (3.5,0.99963) (3.75,0.99943) (4,0.99914) (4.25,0.99873) (4.5,0.99818) (4.75,0.99745) (5,0.99649) (5.25,0.99527) (5.5,0.99372) (5.75,0.99179) (6,0.98941) (6.25,0.98651) (6.5,0.98303) (6.75,0.97888) (7,0.97398) (7.25,0.96825) (7.5,0.96160) (7.75,0.95396) (8,0.94524) (8.25,0.93535) (8.5,0.92423) (8.75,0.91181) (9,0.89801) (9.25,0.88278) (9.5,0.86607) (9.75,0.84786) (10,0.82812) (10.25,0.80685) (10.5,0.78404) (10.75,0.75973) (11,0.73396) (11.25,0.70679) (11.5,0.67829) (11.75,0.64856) (12,0.61772) (12.25,0.58590) (12.5,0.55326) (12.75,0.51995) (13,0.48617) (13.25,0.45211) (13.5,0.41799) (13.75,0.38400) (14,0.35039) (14.25,0.31737) (14.5,0.28517) (14.75,0.25402) (15,0.22412) (15.25,0.19569) (15.5,0.16889) (15.75,0.14391) (16,0.12087) (16.25,0.09990) (16.5,0.08107) (16.75,0.06442) (17,0.04997) (17.25,0.03767) (17.5,0.02746) (17.75,0.01922) (18,0.01280) (18.25,0.00799) (18.5,0.00460) (18.75,0.00236) (19,0.00103) (19.25,0.00035) (19.5,0.00007) (19.75,0.00000) (20,0.00000)};
+\legend{$S(x)$, $a=1$, $a=3$, $a=6$}
+\end{axis}
+\end{tikzpicture}
+% end of figure
+\caption{Survival function $S(x)$ of the population (dashed) and proportion $\PP(\Omega>x)$ of the persons with a limit larger than $x$ for individual exponents $a$. Left: $S(x)=e^{-0.7x}$. Right: $S(x)=(1-x/20)^{10}$.}\label{fig:example}
+\end{figure}
+
+\subsection{Related work}
+
+The effect of unobserved heterogeneity on the mortality of a population was studied by Vaupel, Manton, and Stallard~\cite{Vaupel1979}; Missov and Vaupel~\cite{MissovVaupel2015} determined which distributions of the frailty lead to a plateau. In these models the individual force of mortality is finite at every age. Huang, Maller, Milholland, and Ning~\cite{HuangMaller2021} introduced random individual limits, with a gamma distribution for a parameter of the generalized Pareto distribution, and describe the lifetimes as finite for every person but unbounded in the population. We determine the distribution of the limits from the mortality of the population instead of assuming it. Part (i) of Theorem~\ref{thm:exact} for integers $a$ and the existence of representations go back to Williamson~\cite{Williamson1956}; McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009} gave the inversion formula in the form that we use, in the theory of copulas. We did not find these results in the literature on longevity. Table~\ref{tab:known} gives an overview.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{4.0cm}}
+\toprule
+Individual lifetimes & Statement & Source\\
+\midrule
+bounded, random limits & model and estimates & \cite{HuangMaller2021}\\
+$(1-t/\Omega)^a$, $a$ an integer & existence, inversion & \cite{Williamson1956}, \cite{McNeilNeslehova2009}\\
+\midrule
+$(1-t/\Omega)^a$, $a>0$ & explicit limits for standard populations & Theorem~\ref{thm:exact}\\
+bounded or unbounded & no test can distinguish them & Corollary~\ref{cor:test}\\
+$(k+1)$-monotone & sharp bound for the limits & Theorem~\ref{thm:bound}\\
+\bottomrule
+\end{tabular}
+\caption{Known and new statements on individual limits.}\label{tab:known}
+\end{table}
+
+\subsection{Method}
+
+A lifetime with the survival function~\eqref{eq:individual} is the product of the limit and an independent beta variable. So the limits follow from identities for products of beta and gamma variables, and the uniqueness follows from the Mellin transform. For the bound we represent the lifetime of each person as a mixture of lifetimes of the form~\eqref{eq:individual} with $a=k$ and with smaller limits, and we use the uniqueness for the whole population. Figure~\ref{fig:scheme} shows the structure.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=8mm}]
+\node[box] (lem) at (0,0) {Lemma~\ref{lem:williamson}\\ inversion formula};
+\node[box] (exa) at (5,1) {Theorem~\ref{thm:exact}\\ exact distribution};
+\node[box] (bou) at (5,-1) {Theorem~\ref{thm:bound}\\ sharp lower bound};
+\node[box] (cor) at (9.6,1) {Corollary~\ref{cor:test}\\ no test};
+\draw[->] (lem) -- (bou); \draw[->] (exa) -- (bou); \draw[->] (exa) -- (cor);
+\end{tikzpicture}
+\caption{Structure of the proofs. An arrow means that a statement is used in the proof of the next one.}\label{fig:scheme}
+\end{figure}
+
+\section{Proofs}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+If $B$ has the distribution $\mathrm B(1,a)$, then $\PP(B>u)=(1-u)^a$ for $0\le u\le1$. So $S$ has a representation with the exponent $a$ if and only if $T$ has the distribution of $\Omega B$ with independent $\Omega$ and $B$. We use two known identities for products of independent variables, which follow from the moments: the product of variables with the distributions $\Gamma(b+c)$ and $\mathrm B(b,c)$ has the distribution $\Gamma(b)$, and the product of variables with the distributions $\mathrm B(b,c)$ and $\mathrm B(b+c,d)$ has the distribution $\mathrm B(b,c+d)$.
+
+(i) For $u\in\R$,
+\[
+\EE[B^{\mathrm iu}]=\frac{\Gamma(1+\mathrm iu)\,\Gamma(1+a)}{\Gamma(1+a+\mathrm iu)}\ne0 .
+\]
+So the characteristic function $\EE[\Omega^{\mathrm iu}]=\EE[T^{\mathrm iu}]/\EE[B^{\mathrm iu}]$ of $\log\Omega$ is determined by $S$. The mean follows from $\EE[B]=1/(a+1)$.
+
+(ii) The product of $Y$ with the distribution $\Gamma(a+1)$ and $B$ has the distribution $\Gamma(1)$, that is, the exponential distribution. So $YB/\Lambda$ has the survival function $\EE[e^{-\Lambda t}]$. If $\Lambda=\lambda$ is constant, then the joint distribution of $\Omega$ and the event $\{T>x\}$ has the density
+\[
+\frac{\lambda^{a+1}\omega^ae^{-\lambda\omega}}{\Gamma(a+1)}\Big(1-\frac x\omega\Big)^a=e^{-\lambda x}\,\frac{\lambda^{a+1}(\omega-x)^ae^{-\lambda(\omega-x)}}{\Gamma(a+1)},\qquad\omega>x .
+\]
+Division by $\PP(T>x)=e^{-\lambda x}$ gives the last statement.
+
+(iii) $T/\tau$ has the distribution $\mathrm B(1,A)$. For $a<A$ it is the distribution of the product of $B$ and an independent variable with the distribution $\mathrm B(1+a,A-a)$, whose mean is $(a+1)/(A+1)$. For $a=A$ we take $\Omega=\tau$. Let $a>A$, and suppose that $T=\Omega B$. Since $T\le\tau$ and $\PP(B>1-\eps)>0$ for all $\eps>0$, we have $\Omega\le\tau$ almost surely. But for $m\to\infty$
+\[
+\EE\Big[\Big(\frac\Omega\tau\Big)^m\Big]=\frac{\EE[(T/\tau)^m]}{\EE[B^m]}=\frac{\Gamma(1+A)\,\Gamma(1+a+m)}{\Gamma(1+a)\,\Gamma(1+A+m)}\sim\frac{\Gamma(1+A)}{\Gamma(1+a)}\,m^{a-A}\to\infty,
+\]
+which is a contradiction.
+
+(iv) Let $B'$ have the distribution $\mathrm B(1,a')$. Then $Y'B'$ has the distribution $\mathrm B(1,a)$ of $B$. So $\Omega_aY'B'$ has the distribution of $T$, and by (i) $\Omega_aY'$ has the only possible distribution of $\Omega_{a'}$. Since $Y'\le1$, it is stochastically smaller than $\Omega_a$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:test}]
+In both populations the lifetimes are independent with the survival function $S$, by Theorem~\ref{thm:exact}~(ii). So the distribution of the sample and of every function of it is the same.
+\end{proof}
+
+\begin{lemma}[Williamson~\cite{Williamson1956}, McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009}]\label{lem:williamson}
+Let $k\ge1$ be an integer, and let $s$ be a function on $\oointerval0\infty$ with $s(t)\to1$ for $t\to0$ and $s(t)\to0$ for $t\to\infty$. Then $s$ is $(k+1)$-monotone if and only if $s(t)=\EE[(1-t/\omega)_+^k]$ for a random variable $\omega\in\oointerval0\infty$. In this case
+\begin{equation}\label{eq:inversion}
+\PP(\omega>x)=\sum_{j=0}^k\frac{(-x)^j}{j!}\,s^{(j)}(x)\qquad\text{for }x>0,
+\end{equation}
+where $s^{(k)}$ is the right-hand derivative.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Since $0<T<\infty$, every individual survival function tends to $1$ at $0$ and to $0$ at $\infty$, also if $\Omega=\infty$. So Lemma~\ref{lem:williamson} applies to every person: given the characteristics of the person, $T$ has the distribution of $\omega B$, where $B$ has the distribution $\mathrm B(1,k)$ and $\omega$ is independent of $B$. Since $T\le\Omega$ and $B$ takes values arbitrarily close to $1$ with positive probability, $\omega\le\Omega$. We choose $\omega$ for all persons in this way, with a conditional distribution that depends measurably on the characteristics by~\eqref{eq:inversion}. Then $S(t)=\EE[(1-t/\omega)_+^k]$ for the whole population, and Lemma~\ref{lem:williamson}, applied to $S$, shows that the right-hand side of~\eqref{eq:bound} is $\PP(\omega>x)$. This is at most $\PP(\Omega>x)$. Moreover, $\EE[\Omega]\ge\EE[\omega]=(k+1)\,\EE[T]$ by Theorem~\ref{thm:exact}~(i).
+
+For the equality we replace the population by the persons with the limits $\omega$ and the survival functions $(1-t/\omega)_+^k$, which are $(k+1)$-monotone. The population has the same survival function $S$, and the proportion of the limits larger than $x$ is $\PP(\omega>x)$.
+\end{proof}
+
+\paragraph{Code and data availability.} No data were used. The program \texttt{check\_limits.py} in the folder \texttt{verification} checks the representations and the inversion formula by quadrature and the bound~\eqref{eq:k1} for random mixtures; the program \texttt{make\_figure.py} computes the values in Figure~\ref{fig:example}. The proofs do not depend on them.
+
+\paragraph{Funding.} This work received no external funding.
+
+\paragraph{Use of AI tools.} An AI assistant (Claude Opus 5.5) assisted with the proofs, the program, and the text. The final validation of the proofs and of the text is the responsibility of the author.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+
+\bibitem{Barbi2018}
+E.~Barbi, F.~Lagona, M.~Marsili, J.~W.~Vaupel, and K.~W.~Wachter,
+\emph{The plateau of human mortality: demography of longevity pioneers},
+Science \textbf{360} (2018), no.~6396, 1459--1461.
+
+\bibitem{Belzile2022}
+L.~R.~Belzile, A.~C.~Davison, J.~Gampe, H.~Rootz\'en, and D.~Zholud,
+\emph{Is there a cap on longevity? A statistical review},
+Annu. Rev. Stat. Appl. \textbf{9} (2022), no.~1, 21--45.
+
+\bibitem{Einmahl2019}
+J.~J.~Einmahl, J.~H.~J.~Einmahl, and L.~de~Haan,
+\emph{Limits to human life span through extreme value theory},
+J. Amer. Statist. Assoc. \textbf{114} (2019), no.~527, 1075--1080.
+
+\bibitem{HuangMaller2021}
+F.~Huang, R.~Maller, B.~Milholland, and X.~Ning,
+\emph{A mixture model incorporating individual heterogeneity in human lifetimes},
+Preprint, bioRxiv 2021.01.29.428902, 2021.
+
+\bibitem{McNeilNeslehova2009}
+A.~J.~McNeil and J.~Ne\v{s}lehov\'a,
+\emph{Multivariate Archimedean copulas, $d$-monotone functions and $\ell_1$-norm symmetric distributions},
+Ann. Statist. \textbf{37} (2009), no.~5B, 3059--3097.
+
+\bibitem{MissovVaupel2015}
+T.~I.~Missov and J.~W.~Vaupel,
+\emph{Mortality implications of mortality plateaus},
+SIAM Rev. \textbf{57} (2015), no.~1, 61--70.
+
+\bibitem{RobbenKleinow2026}
+J.~Robben and T.~Kleinow,
+\emph{Socio-demographic inequalities in the maximum human lifespan: evidence from Belgium and the Netherlands},
+Preprint, arXiv:2604.07974, 2026.
+
+\bibitem{RootzenZholud2017}
+H.~Rootz\'en and D.~Zholud,
+\emph{Human life is unlimited---but short},
+Extremes \textbf{20} (2017), no.~4, 713--728.
+
+\bibitem{Vaupel1979}
+J.~W.~Vaupel, K.~G.~Manton, and E.~Stallard,
+\emph{The impact of heterogeneity in individual frailty on the dynamics of mortality},
+Demography \textbf{16} (1979), no.~3, 439--454.
+
+\bibitem{Williamson1956}
+R.~E.~Williamson,
+\emph{Multiply monotone functions and their Laplace transforms},
+Duke Math. J. \textbf{23} (1956), no.~2, 189--207.
+
+\end{thebibliography}
+
+\end{document}
