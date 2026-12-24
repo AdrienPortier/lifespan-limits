@@ -5,9 +5,9 @@
 \usepackage[english]{babel}
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs,array}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{xcolor,framed}
+\usepackage[section]{placeins}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{pgfplots}
@@ -34,9 +34,10 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}[section]
 \numberwithin{equation}{section}
 
 % Intervals: [a,b] closed, ]a,b[ open.
@@ -68,73 +69,143 @@
 \maketitle
 
 \begin{abstract}
-Statistical work on the limit of the human lifespan estimates the endpoint of the distribution of lifetimes in a population. If the limits differ between persons, this endpoint is only the largest individual limit. We study what the mortality of the population says about the distribution of the individual limits. If the remaining lifetime of a person with the limit $\omega$ has the survival function $(1-t/\omega)^a$, then the distribution of the limits is uniquely determined by the population and by the exponent $a$. For a population with a constant force of mortality $\lambda$ it is the gamma distribution with the shape $a+1$ and the rate $\lambda$, and for a generalized Pareto population with a finite endpoint it is a scaled beta distribution. So a population without a limit is compatible with a finite limit for every person, and no statistical test based on lifetimes can distinguish this from persons without limits. Without a parametric assumption, if the density of the remaining lifetime of each person is nonincreasing, the proportion of the persons whose limit exceeds $x$ is at least $S(x)+x f(x)$, where $S$ and $f$ are the survival function and the density of the population. This bound is attained for every such population.
+Statistical studies of human longevity typically estimate the upper endpoint of the population lifetime distribution. When lifespan limits vary across individuals, however, this population endpoint captures only the largest individual limit rather than the distribution of limits across the cohort. We investigate what population mortality reveals about the unobserved distribution of individual lifespan limits. In a parametric setting where an individual with finite limit $\omega$ has remaining-lifetime survival function $(1-t/\omega)_+^a$ for a fixed exponent $a>0$, the distribution of individual limits is uniquely determined by the population survival function $S$ and by $a$. For a population with a constant force of mortality $\lambda$ (a mortality plateau), the limits follow a gamma distribution with shape $a+1$ and rate $\lambda$, and this distribution is preserved conditionally among survivors at every age; for a generalized Pareto population with finite upper endpoint $\tau$ and shape parameter $-1/A$, a representation exists if and only if $a\le A$ and yields a scaled beta distribution with mean $\frac{a+1}{A+1}\,\tau$. Consequently, an unbounded population survival curve is statistically indistinguishable from a heterogeneous population in which every individual has a finite limit: no test based on observed lifetimes can separate the two hypotheses. Dropping all parametric assumptions on the individual law, we prove that whenever every individual remaining lifetime has a nonincreasing density, the proportion of individuals whose limit exceeds $x$ is at least $S(x)+xf(x)$, where $f$ is the population density. An analogous higher-order bound holds under $(k+1)$-monotone individual survival functions, and every such bound is attained simultaneously for all $x>0$ by a valid population.
 \end{abstract}
 
-\noindent\textbf{Keywords.} Limit of the human lifespan, mortality at high ages, heterogeneity, mortality plateau, generalized Pareto distribution, Williamson transform, multiply monotone function.
+\noindent\textbf{Keywords.} Limit of the human lifespan, old-age mortality, unobserved heterogeneity, mortality plateau, generalized Pareto distribution, Williamson transform, multiply monotone function.
 
 \noindent\textbf{MSC 2020.} 62P05; 62N99; 60E05; 91D20.
 
 \section{Introduction}\label{sec:intro}
 
-\subsection{The question}
+Whether the human lifespan admits a finite upper bound remains a central empirical and methodological question in demography, actuarial science, and extreme value statistics. Analyses of international supercentenarian records by Rootz\'en and Zholud~\cite{RootzenZholud2017} and of Italian old-age cohorts by Barbi, Lagona, Marsili, Vaupel, and Wachter~\cite{Barbi2018} point toward an approximately constant force of mortality---a mortality plateau---at the highest ages, suggesting the absence of a finite cap. By contrast, extreme value analyses of Dutch mortality data by Einmahl, Einmahl, and de~Haan~\cite{Einmahl2019} report evidence for a finite upper endpoint; Belzile, Davison, Gampe, Rootz\'en, and Zholud~\cite{Belzile2022} provide a comprehensive statistical review of these competing findings. More recently, Robben and Kleinow~\cite{RobbenKleinow2026} estimated upper endpoints stratified by observed socio-demographic covariates such as sex and marital status, documenting differences of several years across subpopulations.
 
-Is there a limit of the human lifespan? Rootz\'en and Zholud~\cite{RootzenZholud2017} and Barbi, Lagona, Marsili, Vaupel, and Wachter~\cite{Barbi2018} found an approximately constant force of mortality at very high ages, which speaks against a limit. Einmahl, Einmahl, and de~Haan~\cite{Einmahl2019} found a finite endpoint for Dutch data. The review~\cite{Belzile2022} discusses these results. Robben and Kleinow~\cite{RobbenKleinow2026} estimate endpoints that depend on characteristics such as sex and civil status and differ by several years. But persons with the same observed characteristics also differ. Huang, Maller, Milholland, and Ning~\cite{HuangMaller2021} therefore proposed a model in which every person has a finite limit, and the limits have a distribution in the population. What can be concluded about the individual limits from the mortality of a population?
+Even within a stratum defined by identical observed covariates, however, individuals differ markedly in genetic endowment, health history, and physiological reserve. In demography, unobserved heterogeneity has traditionally been modeled through multiplicative frailty~\cite{Vaupel1979}, under which individual hazards remain finite at every age and mortality selection can generate a population plateau~\cite{MissovVaupel2015}. A complementary viewpoint, introduced by Huang, Maller, Milholland, and Ning~\cite{HuangMaller2021}, assigns each individual a finite but unobserved lifespan limit $\Omega$ drawn from a population distribution; in their mixture model, every individual is subject to a hard cap while the population survival function remains unbounded. Once limits vary across individuals, the upper endpoint of the population lifetime distribution equals only the essential supremum of $\Omega$. Estimating a population endpoint therefore identifies the limit of the single most resilient individual (or the unboundedness of the support of $\Omega$), rather than where typical individual limits lie.
 
-\subsection{Main results}
+This paper studies the inverse problem: given the population survival function $S$ above a high threshold age, what can be concluded about the distribution of the unobserved individual lifespan limits $\Omega$? Instead of postulating a prior distribution for $\Omega$ as in~\cite{HuangMaller2021}, we invert the population mixture directly. Our analysis proceeds in two stages. First, under a parametric power-law form for individual survival near the limit---corresponding to the generalized Pareto extreme-value family with negative shape parameter---we prove uniqueness of the limit distribution and obtain explicit closed-form inversions for exponential mixtures and generalized Pareto populations (Theorem~\ref{thm:exact}). As an immediate consequence, we show that a population displaying a mortality plateau or any completely monotone survival curve contains no statistical information capable of distinguishing finite individual limits from unbounded lifetimes (Corollary~\ref{cor:test}). Second, removing all parametric assumptions on the individual laws, we draw on the theory of multiply monotone functions initiated by Williamson~\cite{Williamson1956} and cast in its modern inversion form by McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009} to establish sharp nonparametric lower bounds on $\PP(\Omega>x)$ and $\EE[\Omega]$ whenever individual survival curves are $(k+1)$-monotone (Theorem~\ref{thm:bound}).
 
-\paragraph{Setting.} Let $T\in\oointerval0\infty$ be the remaining lifetime after a threshold age of a randomly chosen person who is alive at this age. The survival function of the population is $S(t)\defeq\PP(T>t)$. Every person has a limit $\Omega\in\ocinterval0\infty$, which is not observed. Given the characteristics of the person, the remaining lifetime has a survival function $s$ with $s(t)=0$ if and only if $t\ge\Omega$. So $S(t)=\EE[s(t)]$. In particular, $\PP(\Omega>x)\ge S(x)$, and if $S$ has a finite endpoint, all individual limits are at most this endpoint.
+\subsection{Model, exact inversion, and non-identifiability}\label{sec:inversion}
 
-First we consider for a number $a>0$ the individual survival functions
+Fix a high threshold age and let $T\in\oointerval0\infty$ denote the remaining lifetime after that threshold of an individual drawn at random from the population alive at that age. The population survival function is $S(t)\defeq\PP(T>t)$ for $t\ge0$, with $S(0)=1$ and $\lim_{t\to\infty}S(t)=0$. Let $Z$ be a random element (taking values in a measurable space $\mathcal Z$) representing all observed and unobserved characteristics of the individual.
+
+\begin{definition}[Individual lifespan limit and power-law representation]\label{def:model}
+Conditional on the individual characteristics $Z$, let $s(t)\defeq\PP(T>t\mid Z)$ ($t\ge0$) be the individual remaining-lifetime survival function, so that $S(t)=\EE[s(t)]$. The \emph{individual lifespan limit} is the upper endpoint
+\[\Omega\defeq\inf\{t>0:s(t)=0\}\in\ocinterval0\infty,\]
+with the convention $\inf\emptyset=\infty$. Because $s$ is right-continuous and nonincreasing, $s(t)=0$ if and only if $t\ge\Omega$; since $\PP(T>0)=1$, we have $s(0)=1$ and hence $\Omega>0$ almost surely.
+
+For a fixed exponent $a>0$, we say that $S$ admits a \emph{representation with exponent $a$} if there exists a finite random variable $\Omega\in\oointerval0\infty$ such that the individual survival functions
 \begin{equation}\label{eq:individual}
-s(t)=\Big(1-\frac t\Omega\Big)_+^a,\qquad\Omega<\infty .
+s(t)=\Big(1-\frac t\Omega\Big)_+^a,\qquad t\ge0,
 \end{equation}
-The force of mortality is $a/(\Omega-t)$, which increases to infinity at the limit. This is the generalized Pareto distribution with the shape parameter $-1/a$, the general form of the distribution of exceedances near a finite endpoint in extreme value theory. We say that $S$ has a \emph{representation with the exponent $a$} if $S(t)=\EE[(1-t/\Omega)_+^a]$ for a random variable $\Omega\in\oointerval0\infty$. The gamma distribution with the shape $b$ and the rate $1$ is denoted by $\Gamma(b)$, and the beta distribution by $\mathrm{B}(b,c)$.
+satisfy $S(t)=\EE[(1-t/\Omega)_+^a]$ for all $t\ge0$, where $u_+\defeq\max(u,0)$.
+\end{definition}
+
+Two structural facts follow directly from Definition~\ref{def:model} without further assumptions on $s$. First, because $s(x)\le\ind{\{\Omega>x\}}$ for every $x>0$, taking expectations yields the trivial lower bound $\PP(\Omega>x)\ge S(x)$. Second, because $s(t)\ge0$, we have $S(t)=0$ if and only if $s(t)=0$ almost surely, that is, $\Omega\le t$ almost surely; hence the population upper endpoint satisfies $\tau_S\defeq\inf\{t>0:S(t)=0\}=\operatorname{ess\,sup}\Omega$.
+
+Under the parametric specification~\eqref{eq:individual}, an individual with limit $\Omega<\infty$ faces the force of mortality $\mu_{\mathrm{ind}}(t)=-s'(t)/s(t)=a/(\Omega-t)$ on $\cointerval0\Omega$, which diverges to $+\infty$ as $t\uparrow\Omega$. Equivalently, conditional on $\Omega$, the remaining lifetime follows a generalized Pareto distribution with scale $\Omega/a$ and negative shape parameter $-1/a$, the canonical extreme-value model for exceedances approaching a finite endpoint. Throughout the paper, for $b,c,\lambda>0$, we write $\Gamma(b,\lambda)$ for the gamma distribution with shape $b$ and rate $\lambda$---having density $\lambda^by^{b-1}e^{-\lambda y}/\Gamma(b)$ on $\oointerval0\infty$---and abbreviate $\Gamma(b)\defeq\Gamma(b,1)$; we write $\mathrm B(b,c)$ for the beta distribution on $\oointerval01$ with density $\frac{\Gamma(b+c)}{\Gamma(b)\Gamma(c)}\,u^{b-1}(1-u)^{c-1}$.
+
+\begin{example}[Exponential mortality from uniform individual lifetimes]\label{ex:exp-unif}
+Before stating the general inversion theorem, a two-line calculation shows how a constant population hazard can arise when every individual has a finite limit. Take $a=1$ in~\eqref{eq:individual}, so that an individual with limit $\omega$ has a uniform remaining lifetime on $\oointerval0\omega$, with survival function $s(t)=(1-t/\omega)_+$. If individual limits follow $\Omega\sim\Gamma(2,\lambda)$ with density $\lambda^2\omega e^{-\lambda\omega}$ on $\oointerval0\infty$, then substituting $u=\omega-t$ gives, for every $t\ge0$,
+\[
+S(t)=\int_t^\infty\Big(1-\frac t\omega\Big)\,\lambda^2\omega e^{-\lambda\omega}\,d\omega
+=\lambda^2 e^{-\lambda t}\int_0^\infty u e^{-\lambda u}\,du
+=e^{-\lambda t}.
+\]
+Thus a cohort of individuals whose survival curves are linear and bounded aggregates to an exact exponential population with constant force of mortality $\lambda$. Furthermore, for any age $x>0$, the joint density of $\Omega$ on the survival event $\{T>x\}$ is $(1-x/\omega)\lambda^2\omega e^{-\lambda\omega}=e^{-\lambda x}\cdot\lambda^2(\omega-x)e^{-\lambda(\omega-x)}$ ($\omega>x$). Dividing by $S(x)=e^{-\lambda x}$ shows that among survivors at age $x$, the remaining limit $\Omega-x$ still has the distribution $\Gamma(2,\lambda)$: mortality selection eliminates individuals with smaller limits at precisely the rate that keeps the distribution of remaining headroom invariant.
+\end{example}
+
+Theorem~\ref{thm:exact} generalizes this mechanism to arbitrary exponents $a>0$, establishes uniqueness of the limit distribution, and gives closed-form inversions for exponential mixtures and generalized Pareto populations.
 
 \begin{mainresult}
-\begin{theorem}[Exact distribution of the limits]\label{thm:exact}
+\begin{theorem}[Exact distribution of individual limits]\label{thm:exact}
 Let $a>0$.
 \begin{enumerate}
-\item[\textup{(i)}] For every $S$ there is at most one distribution of $\Omega$ that gives a representation with the exponent $a$. It satisfies $\EE[\Omega]=(a+1)\,\EE[T]$.
-\item[\textup{(ii)}] If $S(t)=\EE[e^{-\Lambda t}]$ for a random variable $\Lambda>0$, then a representation exists for every $a>0$, and $\Omega$ has the distribution of $Y/\Lambda$, where $Y$ has the distribution $\Gamma(a+1)$ and is independent of $\Lambda$. In particular, for $S(t)=e^{-\lambda t}$ the limits have the gamma distribution with the shape $a+1$ and the rate $\lambda$, and for every age $x$ the remaining limits $\Omega-x$ of the persons who are alive at $x$ have the same gamma distribution.
-\item[\textup{(iii)}] If $S(t)=(1-t/\tau)_+^A$ with $\tau,A>0$, then a representation exists if and only if $a\le A$. For $a<A$, $\Omega/\tau$ has the distribution $\mathrm B(a+1,A-a)$, and
+\item[\textup{(i)}] For every survival function $S$, there is at most one distribution of $\Omega$ that gives a representation with exponent $a$. Whenever it exists, it satisfies $\EE[\Omega]=(a+1)\,\EE[T]$.
+\item[\textup{(ii)}] If $S(t)=\EE[e^{-\Lambda t}]$ for a random variable $\Lambda\in\oointerval0\infty$, then a representation exists for every $a>0$, and $\Omega$ has the distribution of $Y/\Lambda$, where $Y\sim\Gamma(a+1)$ is independent of $\Lambda$. In particular, when $S(t)=e^{-\lambda t}$ with $\lambda>0$, the limits follow $\Gamma(a+1,\lambda)$, and for every age $x>0$ the remaining limit $\Omega-x$ of individuals surviving to $x$ has the same distribution $\Gamma(a+1,\lambda)$.
+\item[\textup{(iii)}] If $S(t)=(1-t/\tau)_+^A$ with $\tau,A>0$, then a representation exists if and only if $a\le A$. For $a=A$ one has $\Omega=\tau$ almost surely; for $a<A$, the ratio $\Omega/\tau$ follows $\mathrm B(a+1,A-a)$. In all cases $a\le A$,
 \begin{equation}\label{eq:mean}
 \EE[\Omega]=\frac{a+1}{A+1}\,\tau .
 \end{equation}
-\item[\textup{(iv)}] If $S$ has a representation with the exponent $a$ and the limit $\Omega_a$, then it has one for every $a'\in\oointerval0a$, and $\Omega_{a'}$ has the distribution of $\Omega_aY'$, where $Y'$ has the distribution $\mathrm B(a'+1,a-a')$ and is independent of $\Omega_a$. So $\Omega_{a'}$ is stochastically smaller than $\Omega_a$.
+\item[\textup{(iv)}] If $S$ admits a representation with exponent $a$ and limit $\Omega_a$, then it admits one for every $a'\in\oointerval0a$, and $\Omega_{a'}$ has the distribution of $\Omega_aY'$, where $Y'\sim\mathrm B(a'+1,a-a')$ is independent of $\Omega_a$. In particular, $\Omega_{a'}$ is stochastically smaller than $\Omega_a$: $\PP(\Omega_{a'}>x)\le\PP(\Omega_a>x)$ for all $x>0$, with strict inequality whenever $\PP(\Omega_a>x)>0$.
 \end{enumerate}
 \end{theorem}
 \end{mainresult}
 
-By (iii), an estimated endpoint $\tau$ of a population or of a group with common characteristics is the largest individual limit, and the average limit can be much smaller. The exponent $A=-1/\xi$ of the population, where $\xi<0$ is the shape parameter, is larger than the exponent $a$ of the individuals. By (ii), a plateau of the force of mortality and even the absence of a limit in the population do not contradict finite limits of all persons. In this case the lifetimes contain no information on the existence of the limits.
+Part~(iii) clarifies the interpretation of extreme-value estimates for a population or a socio-demographic group: an estimated generalized Pareto endpoint $\tau$ captures only the largest individual limit, whereas the mean individual limit~\eqref{eq:mean} can be much smaller whenever the population exponent $A=-1/\xi$ (with shape parameter $\xi<0$) exceeds the individual exponent $a$. Conversely, part~(ii) demonstrates that a plateau of the population force of mortality---and even an unbounded population lifetime distribution---is completely compatible with finite limits for all individuals. In that regime, lifetime observations alone carry no statistical information on whether individual limits exist.
 
 \begin{mainresult}
-\begin{corollary}[No test]\label{cor:test}
-Let $S(t)=\EE[e^{-\Lambda t}]$ with $\Lambda>0$, and let $a>0$. Consider two populations: in the first one every person has a constant force of mortality with the distribution of $\Lambda$, so that nobody has a limit; in the second one every person has a finite limit with the distribution of $Y/\Lambda$ and the survival function~\eqref{eq:individual}. For every sample size the observed lifetimes of independent persons have the same distribution in both populations. So every test for the existence of individual limits rejects with the same probability in both populations.
+\begin{corollary}[Statistical non-identifiability of individual limits]\label{cor:test}
+Let $S(t)=\EE[e^{-\Lambda t}]$ with $\Lambda\in\oointerval0\infty$, and let $a>0$. Consider two populations: in the first, every individual has a constant force of mortality drawn from the distribution of $\Lambda$, so that $\Omega=\infty$ almost surely; in the second, every individual has a finite limit drawn from the distribution of $Y/\Lambda$ (with $Y\sim\Gamma(a+1)$ independent of $\Lambda$) and conditional survival function~\eqref{eq:individual}. For every sample size $n\ge1$, the observed lifetimes of $n$ independent individuals have the same joint distribution in both populations. Consequently, every statistical test for the existence of finite individual limits rejects with the same probability under both populations.
 \end{corollary}
 \end{mainresult}
 
-This also holds for censored or truncated lifetimes if the censoring does not depend on the limit. The second question is what can be said without the assumption~\eqref{eq:individual}. For an integer $k\ge1$ a function $s$ on $\oointerval0\infty$ is called $(k+1)$-\emph{monotone} if it has derivatives up to the order $k-1$, the functions $(-1)^js^{(j)}$, $0\le j\le k-1$, are nonnegative, nonincreasing, and convex. For $k=1$ this means that $s$ is nonincreasing and convex, that is, that the density of the remaining lifetime is nonincreasing. If the force of mortality $\mu$ of a person is differentiable, this is the condition $\mu'\le\mu^2$. So the force of mortality may increase, but not too fast in comparison with its level. The functions~\eqref{eq:individual} are $(k+1)$-monotone if $a\ge k$.
+\begin{remark}[Unidentifiability of $a$, stochastic ordering, and censoring]\label{rem:identifiability}
+Even within the parametric family~\eqref{eq:individual}, Theorem~\ref{thm:exact}\,(iv) reveals a basic identifiability limit: whenever $S$ admits a representation at exponent $a$, it admits a continuum of representations for all smaller exponents $a'\in\oointerval0a$, yielding strictly smaller limit distributions in the usual stochastic order. The individual exponent $a$ therefore cannot be estimated from marginal lifetime data alone and must be treated as an external biological assumption or a sensitivity parameter. Moreover, Corollary~\ref{cor:test} extends directly to right-censored or left-truncated lifetime data whenever the censoring and truncation mechanisms do not depend on the unobserved limit $\Omega$: under independent censoring or delayed entry, the distribution of the observed sample depends on the population solely through $S$, so the two models remain strictly indistinguishable.
+\end{remark}
+
+\begin{remark}[Frailty models versus random-limit models]\label{rem:frailty}
+In classical frailty models~\cite{Vaupel1979,MissovVaupel2015}, unobserved heterogeneity scales an unbounded individual hazard multiplicatively, so $\Omega=\infty$ for every individual and mortality selection can flatten the population hazard into a plateau. Theorem~\ref{thm:exact}\,(ii) and Corollary~\ref{cor:test} establish an exact observational equivalence between this paradigm and the random-limit paradigm of Huang, Maller, Milholland, and Ning~\cite{HuangMaller2021}: any exponential mixture can be generated either by heterogeneous constant hazards without limits or by heterogeneous finite limits whose selection dynamics exactly balance each individual's diverging hazard $a/(\Omega-t)$. Whereas~\cite{HuangMaller2021} specify a parametric prior on individual parameters and fit the resulting mixture, Theorem~\ref{thm:exact} determines the limit distribution directly by inverting $S$.
+\end{remark}
+
+\subsection{Nonparametric sharp bounds under multiply monotone survival}\label{sec:bounds}
+
+Because neither the parametric form~\eqref{eq:individual} nor the exponent $a$ can be identified from lifetime data alone, we next ask what can be inferred when individual survival functions are allowed to be arbitrary and to vary in shape from one individual to another. Without any qualitative regularity on individual mortality, only the trivial bound $\PP(\Omega>x)\ge S(x)$ survives (see Example~\ref{ex:nonmonotone} below). A mild shape restriction---$(k+1)$-monotonicity of the individual survival curves---nevertheless yields a sharp lower envelope.
+
+\begin{definition}[$(k+1)$-monotone survival function]\label{def:kmonotone}
+Let $k\ge1$ be an integer. A function $s\colon\oointerval0\infty\to\R$ is called \emph{$(k+1)$-monotone} if it is $(k-1)$-times differentiable on $\oointerval0\infty$ and, for every $j\in\{0,1,\dots,k-1\}$, the function $(-1)^js^{(j)}$ is nonnegative, nonincreasing, and convex on $\oointerval0\infty$.
+\end{definition}
+
+Since $(-1)^{k-1}s^{(k-1)}$ is convex on $\oointerval0\infty$, its right-hand derivative exists and is finite everywhere on $\oointerval0\infty$, so the right-hand $k$-th derivative $s^{(k)}$ is well defined with $(-1)^ks^{(k)}\ge0$ nonincreasing. The baseline case $k=1$ ($2$-monotonicity) simply requires $s$ to be nonincreasing and convex on $\oointerval0\infty$, which holds if and only if the individual remaining lifetime has a nonincreasing density $f_{\mathrm{ind}}=-s'$ on $\oointerval0\infty$. When $s$ is continuous on $\oointerval0\infty$ and has a differentiable force of mortality $\mu_{\mathrm{ind}}=f_{\mathrm{ind}}/s$ on $\oointerval0\Omega$, differentiating $f_{\mathrm{ind}}=\mu_{\mathrm{ind}}s$ yields $f_{\mathrm{ind}}'=(\mu_{\mathrm{ind}}'-\mu_{\mathrm{ind}}^2)s$, so $2$-monotonicity is equivalent to the hazard-slope condition
+\[
+\mu_{\mathrm{ind}}'(t)\le\mu_{\mathrm{ind}}(t)^2,\qquad t\in\oointerval0\Omega.
+\]
+Demographically, an individual's force of mortality may increase---and even blow up at a finite limit---provided its slope does not exceed the square of its level, a natural condition above an advanced threshold age where mortality is already high. Higher orders $k\ge2$ impose corresponding convexity conditions on the alternating derivatives $(-1)^js^{(j)}$. Within the parametric family~\eqref{eq:individual}, direct differentiation shows that $s(t)=(1-t/\omega)_+^a$ is $(k+1)$-monotone on $\oointerval0\infty$ if and only if $a\ge k$: for $0\le j\le k-1$, $(-1)^js^{(j)}(t)$ is proportional to $(1-t/\omega)_+^{a-j}$, which is continuously differentiable across $\omega$ for $j\le k-2$ and convex on $\oointerval0\infty$ for $j=k-1$ precisely when $a-k+1\ge1$.
 
 \begin{mainresult}
-\begin{theorem}[Sharp lower bound]\label{thm:bound}
-Let $k\ge1$ be an integer, and suppose that the individual survival functions $s$ are $(k+1)$-monotone; otherwise they are arbitrary and may differ from person to person. Then for $x>0$
+\begin{theorem}[Sharp nonparametric lower bound]\label{thm:bound}
+Let $k\ge1$ be an integer, and suppose that almost every individual survival function $s$ is $(k+1)$-monotone on $\oointerval0\infty$; otherwise the individual distributions are arbitrary and may differ in shape across individuals. Then $S$ is itself $(k+1)$-monotone, and for every $x>0$,
 \begin{equation}\label{eq:bound}
-\PP(\Omega>x)\ \ge\ \sum_{j=0}^k\frac{(-x)^j}{j!}\,S^{(j)}(x),
+\PP(\Omega>x)\ge\sum_{j=0}^k\frac{(-x)^j}{j!}\,S^{(j)}(x),
 \end{equation}
-where $S^{(k)}$ is the right-hand derivative. For every possible $S$ there is a population of persons with $(k+1)$-monotone survival functions for which equality holds for all $x>0$; it is the representation with the exponent $a=k$. Moreover, $\EE[\Omega]\ge(k+1)\,\EE[T]$.
+where $S^{(k)}$ is the right-hand derivative of $S^{(k-1)}$. Moreover,
+\[
+\EE[\Omega]\ge(k+1)\,\EE[T].
+\]
+Both bounds are sharp: for every population survival function $S$ arising from $(k+1)$-monotone individual survival functions, there exists a population of $(k+1)$-monotone individuals with survival function $S$ for which equality holds in~\eqref{eq:bound} simultaneously for all $x>0$ (and in $\EE[\Omega]\ge(k+1)\,\EE[T]$), namely the representation of $S$ with exponent $a=k$.
 \end{theorem}
 \end{mainresult}
 
-For $k=1$ let $f$ be the density of $T$ and $\mu=f/S$ the force of mortality of the population. Then
+For $k=1$, letting $f=-S'$ be the right-continuous population density and $\mu=f/S$ the population force of mortality (where $S(x)>0$), Theorem~\ref{thm:bound} simplifies to
 \begin{equation}\label{eq:k1}
 \PP(\Omega>x)\ge S(x)+x\,f(x)=S(x)\,\big(1+x\,\mu(x)\big),\qquad\EE[\Omega]\ge2\,\EE[T].
 \end{equation}
-So the proportion of the persons who could live longer than $x$ is at least $1+x\mu(x)$ times the proportion of the persons who do so. There is no corresponding upper bound: if $S$ is a mixture of exponential functions, then $\Omega=\infty$ for all persons is possible.
+Thus the proportion of individuals who could potentially survive past $x$ is at least $1+x\mu(x)$ times the proportion who actually do so. Because the right-hand side of~\eqref{eq:k1} depends solely on observable population mortality, it provides a model-free lower bound on the distribution of individual limits.
 
-\subsection{Illustration}
+\begin{example}[Necessity of $(k+1)$-monotonicity]\label{ex:nonmonotone}
+The shape assumption in Theorem~\ref{thm:bound} cannot be dropped, even when the population survival function $S$ is completely monotone. Take $S(t)=e^{-\lambda t}$ ($\lambda>0$), for which the right-hand side of~\eqref{eq:bound} equals $e^{-\lambda x}\sum_{j=0}^k(\lambda x)^j/j!$.
 
-The left panel of Figure~\ref{fig:example} shows a population with the constant force of mortality $\lambda=0.7$ per year after the threshold age; the value was chosen for the illustration. For $a=1$ and $a=3$ the mean individual limits are $2.9$ and $5.7$ years after the threshold. The proportion of the persons who survive $10$ years is $0.0009$, and the proportion of the persons whose limit is larger than $10$ years is $0.0073$ for $a=1$ and $0.082$ for $a=3$. The first of these numbers is the lower bound~\eqref{eq:k1}. The right panel shows a population with the limit $\tau=20$ years and $A=10$, that is, with the shape parameter $-0.1$. By~\eqref{eq:mean} the mean individual limit is $3.6$ years for $a=1$, $7.3$ years for $a=3$, and $12.7$ years for $a=6$.
+First, consider deterministic individual lifetimes $T=\Omega$, where each individual has survival function $s(t)=\ind{\cointerval0\Omega}(t)$ and $\Omega\sim\Gamma(1,\lambda)$. Here $s$ has a jump discontinuity at $\Omega$ and is therefore not $2$-monotone. Clearly $\PP(\Omega>x)=S(x)=e^{-\lambda x}$, which is strictly smaller than $S(x)+xf(x)=e^{-\lambda x}(1+\lambda x)$ for every $x>0$, and $\EE[\Omega]=\EE[T]<2\,\EE[T]$.
+
+Second,~\eqref{eq:bound} can fail strictly even when every individual has a continuous, smooth remaining-lifetime law on $\oointerval0\Omega$. Fix any $a\in\oointerval0k$ and consider the population with individual survival functions $s(t)=(1-t/\Omega)_+^a$ and $\Omega=\Omega_a\sim\Gamma(a+1,\lambda)$, which still has population survival function $S(t)=e^{-\lambda t}$ by Theorem~\ref{thm:exact}\,(ii). As noted after Definition~\ref{def:kmonotone}, $s$ is not $(k+1)$-monotone (for $a\in\oointerval01$ its density is strictly increasing, violating $2$-monotonicity; for $k-1\le a<k$ it is $k$-monotone but not $(k+1)$-monotone). Comparing $\Omega_a$ with $\Omega_k\sim\Gamma(k+1,\lambda)$ via Theorem~\ref{thm:exact}\,(iv) gives
+\[
+\PP(\Omega_a>x)<\PP(\Omega_k>x)=e^{-\lambda x}\sum_{j=0}^k\frac{(\lambda x)^j}{j!}
+\]
+for every $x>0$, together with $\EE[\Omega_a]=(a+1)\,\EE[T]<(k+1)\,\EE[T]$. Hence~\eqref{eq:bound} genuinely depends on $(k+1)$-monotonicity at the individual level.
+\end{example}
+
+\begin{remark}[Absence of a nonparametric upper bound and Williamson's theory]\label{rem:upper}
+No nontrivial nonparametric upper bound on $\PP(\Omega>x)$ exists to pair with Theorem~\ref{thm:bound}. Whenever $S(t)=\EE[e^{-\Lambda t}]$ is a mixture of exponentials, every individual survival function $e^{-\Lambda t}$ is completely monotone---hence $(k+1)$-monotone for every $k\ge1$---yet $\Omega=\infty$ almost surely, giving $\PP(\Omega>x)=1$ for all $x>0$. Likewise, if $S$ has a finite endpoint $\tau_S<\infty$, the trivial upper bound $\PP(\Omega>x)\le1$ on $\oointerval0{\tau_S}$ is attained when every individual shares the common limit $\Omega=\tau_S$ and survival function $s=S$.
+
+Methodologically, the uniqueness of representations with integer exponent $a=k$ and the inversion formula behind Theorem~\ref{thm:bound} go back to Williamson's characterization of multiply monotone functions~\cite{Williamson1956}; McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009} established the explicit probabilistic inversion formula in the context of Archimedean copulas and $\ell_1$-norm symmetric distributions. To the best of our knowledge, these tools have not previously been applied to individual longevity limits.
+\end{remark}
+
+\subsection{Numerical illustration}\label{sec:illustration}
+
+Figure~\ref{fig:example} illustrates Theorems~\ref{thm:exact} and~\ref{thm:bound} for two stylized benchmark populations above a high threshold age.
+
+The left panel considers an exponential population $S(x)=e^{-\lambda x}$ with constant force of mortality $\lambda=0.7\,\text{year}^{-1}$ (chosen for illustration), corresponding to a mean remaining lifetime of $\EE[T]=1/\lambda\approx1.43$ years. Under~\eqref{eq:individual}, Theorem~\ref{thm:exact}\,(ii) gives $\Omega\sim\Gamma(a+1,0.7)$, with mean individual limits $\EE[\Omega]=(a+1)/\lambda$ equal to $2.9$, $5.7$, and $12.9$ years after the threshold for $a=1$, $3$, and $8$, respectively. At $x=10$ years after the threshold, only $S(10)=e^{-7}\approx0.0009$ of the cohort survives, whereas the proportion of individuals whose limit exceeds $10$ years is $0.0073$ for $a=1$, $0.082$ for $a=3$, and $0.729$ for $a=8$. By Theorem~\ref{thm:bound}, the $a=1$ curve coincides identically with the sharp nonparametric lower bound~\eqref{eq:k1} for populations with nonincreasing individual densities; at $x=10$, the factor $1+x\mu(x)=1+10\times0.7=8$ already raises the minimum limit tail by nearly an order of magnitude above $S(10)$.
+
+The right panel displays a generalized Pareto population $S(x)=(1-x/\tau)_+^A$ with finite endpoint $\tau=20$ years and exponent $A=10$ (shape parameter $-0.1$), whose mean remaining lifetime is $\tau/(A+1)\approx1.82$ years. By Theorem~\ref{thm:exact}\,(iii), the individual limits follow scaled beta distributions $\tau\,\mathrm B(a+1,10-a)$ for $a<10$, and~\eqref{eq:mean} yields mean individual limits of $3.6$, $7.3$, and $12.7$ years for $a=1$, $3$, and $6$, respectively---far below the population endpoint $\tau=20$. At $x=10$ years, $S(10)\approx0.0010$, whereas $\PP(\Omega>10)$ increases from $0.011$ (the nonparametric lower bound~\eqref{eq:k1} at $a=1$) to $0.172$ for $a=3$ and $0.828$ for $a=6$. Both panels clearly display the stochastic ordering in $a$ from Theorem~\ref{thm:exact}\,(iv).
 
 \begin{figure}[ht]
 \centering
@@ -156,91 +227,141 @@ The left panel of Figure~\ref{fig:example} shows a population with the constant 
 \end{axis}
 \end{tikzpicture}
 % end of figure
-\caption{Survival function $S(x)$ of the population (dashed) and proportion $\PP(\Omega>x)$ of the persons with a limit larger than $x$ for individual exponents $a$. Left: $S(x)=e^{-0.7x}$. Right: $S(x)=(1-x/20)^{10}$.}\label{fig:example}
+\caption{Population survival function $S(x)$ (dashed) and survival function $\PP(\Omega>x)$ of individual limits for several exponents $a$ under~\eqref{eq:individual}. Left: exponential population $S(x)=e^{-0.7x}$ (no population limit). Right: generalized Pareto population $S(x)=(1-x/20)_+^{10}$ (population endpoint $\tau=20$). In both panels, the $a=1$ curve coincides with the sharp nonparametric lower bound~\eqref{eq:k1}.}\label{fig:example}
 \end{figure}
 
-\subsection{Related work}
+\section{Proofs}\label{sec:proofs}
 
-The effect of unobserved heterogeneity on the mortality of a population was studied by Vaupel, Manton, and Stallard~\cite{Vaupel1979}; Missov and Vaupel~\cite{MissovVaupel2015} determined which distributions of the frailty lead to a plateau. In these models the individual force of mortality is finite at every age. Huang, Maller, Milholland, and Ning~\cite{HuangMaller2021} introduced random individual limits, with a gamma distribution for a parameter of the generalized Pareto distribution, and describe the lifetimes as finite for every person but unbounded in the population. We determine the distribution of the limits from the mortality of the population instead of assuming it. Part (i) of Theorem~\ref{thm:exact} for integers $a$ and the existence of representations go back to Williamson~\cite{Williamson1956}; McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009} gave the inversion formula in the form that we use, in the theory of copulas. We did not find these results in the literature on longevity. Table~\ref{tab:known} gives an overview.
+The proofs of both main theorems rest on a multiplicative factorization of the individual lifetime law. Let $B\sim\mathrm B(1,a)$, which has density $a(1-u)^{a-1}$ on $\oointerval01$ and survival function $\PP(B>u)=(1-u)_+^a$ for $u\ge0$. If $\Omega\in\oointerval0\infty$ is independent of $B$, conditioning on $\Omega$ yields
+\[
+\PP(\Omega B>t)=\EE\big[\PP(B>t/\Omega\mid\Omega)\big]=\EE\Big[\Big(1-\frac t\Omega\Big)_+^a\Big],\qquad t\ge0.
+\]
+Thus $S$ admits a representation with exponent $a$ and limit $\Omega$ if and only if $T$ has the distribution of $\Omega B$ with $\Omega$ and $B\sim\mathrm B(1,a)$ independent. Passing to logarithms converts this product into the independent sum $\log T\stackrel{d}{=}\log\Omega+\log B$, so uniqueness of the distribution of $\Omega$ reduces to verifying that the Mellin transform $u\mapsto\EE[B^{\mathrm iu}]$ (the characteristic function of $\log B$) never vanishes on $\R$.
 
-\begin{table}[ht]
-\centering
-\small
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{4.0cm}}
-\toprule
-Individual lifetimes & Statement & Source\\
-\midrule
-bounded, random limits & model and estimates & \cite{HuangMaller2021}\\
-$(1-t/\Omega)^a$, $a$ an integer & existence, inversion & \cite{Williamson1956}, \cite{McNeilNeslehova2009}\\
-\midrule
-$(1-t/\Omega)^a$, $a>0$ & explicit limits for standard populations & Theorem~\ref{thm:exact}\\
-bounded or unbounded & no test can distinguish them & Corollary~\ref{cor:test}\\
-$(k+1)$-monotone & sharp bound for the limits & Theorem~\ref{thm:bound}\\
-\bottomrule
-\end{tabular}
-\caption{Known and new statements on individual limits.}\label{tab:known}
-\end{table}
+The explicit limit distributions in Theorem~\ref{thm:exact} follow from two classical beta--gamma product identities, which we verify directly for $b,c,d>0$. Let $G_1\sim\Gamma(b)$ and $G_2\sim\Gamma(c)$ be independent. The map $(g_1,g_2)\mapsto(y,u)\defeq(g_1+g_2,\,g_1/(g_1+g_2))$ from $\oointerval0\infty^2$ onto $\oointerval0\infty\times\oointerval01$ has inverse $(g_1,g_2)=(yu,\,y(1-u))$ with Jacobian determinant $-y$, so the joint density of $(Y,U)\defeq(G_1+G_2,\,G_1/(G_1+G_2))$ factors as
+\[
+\frac{(yu)^{b-1}e^{-yu}}{\Gamma(b)}\cdot\frac{(y(1-u))^{c-1}e^{-y(1-u)}}{\Gamma(c)}\cdot y
+=\frac{y^{b+c-1}e^{-y}}{\Gamma(b+c)}\cdot\frac{\Gamma(b+c)}{\Gamma(b)\Gamma(c)}\,u^{b-1}(1-u)^{c-1}.
+\]
+Hence $Y\sim\Gamma(b+c)$ and $U\sim\mathrm B(b,c)$ are independent, and their product $YU=G_1$ has distribution $\Gamma(b)$ (the \emph{gamma--beta product identity}). Introducing a third independent variable $G_3\sim\Gamma(d)$, the ratio $U_1\defeq G_1/(G_1+G_2)\sim\mathrm B(b,c)$ is independent of $(G_1+G_2,G_3)$, and hence independent of $U_2\defeq(G_1+G_2)/(G_1+G_2+G_3)\sim\mathrm B(b+c,d)$. Since $G_2+G_3\sim\Gamma(c+d)$ is independent of $G_1$, the same result gives $U_1U_2=G_1/(G_1+G_2+G_3)\sim\mathrm B(b,c+d)$ (the \emph{beta--beta product identity}).
 
-\subsection{Method}
+To prove the nonparametric lower bound in Theorem~\ref{thm:bound}, we disaggregate each $(k+1)$-monotone individual survival function via Lemma~\ref{lem:williamson} into a mixture of power-law curves with exponent $a=k$ and auxiliary limits $\omega$ bounded above by the true individual limit $\Omega$; aggregating over the population and re-applying Lemma~\ref{lem:williamson} to $S$ expresses the tail of $\omega$ directly in terms of derivatives of $S$. Figure~\ref{fig:scheme} summarizes the dependencies among these results.
 
-A lifetime with the survival function~\eqref{eq:individual} is the product of the limit and an independent beta variable. So the limits follow from identities for products of beta and gamma variables, and the uniqueness follows from the Mellin transform. For the bound we represent the lifetime of each person as a mixture of lifetimes of the form~\eqref{eq:individual} with $a=k$ and with smaller limits, and we use the uniqueness for the whole population. Figure~\ref{fig:scheme} shows the structure.
-
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Stealth, font=\small,
   box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=8mm}]
 \node[box] (lem) at (0,0) {Lemma~\ref{lem:williamson}\\ inversion formula};
 \node[box] (exa) at (5,1) {Theorem~\ref{thm:exact}\\ exact distribution};
 \node[box] (bou) at (5,-1) {Theorem~\ref{thm:bound}\\ sharp lower bound};
-\node[box] (cor) at (9.6,1) {Corollary~\ref{cor:test}\\ no test};
+\node[box] (cor) at (9.6,1) {Corollary~\ref{cor:test}\\ non-identifiability};
 \draw[->] (lem) -- (bou); \draw[->] (exa) -- (bou); \draw[->] (exa) -- (cor);
 \end{tikzpicture}
-\caption{Structure of the proofs. An arrow means that a statement is used in the proof of the next one.}\label{fig:scheme}
+\caption{Logical dependencies among the Williamson--McNeil--Ne\v{s}lehov\'a inversion lemma and the main results.}\label{fig:scheme}
 \end{figure}
-
-\section{Proofs}\label{sec:proofs}
+\FloatBarrier
 
 \begin{proof}[Proof of Theorem~\ref{thm:exact}]
-If $B$ has the distribution $\mathrm B(1,a)$, then $\PP(B>u)=(1-u)^a$ for $0\le u\le1$. So $S$ has a representation with the exponent $a$ if and only if $T$ has the distribution of $\Omega B$ with independent $\Omega$ and $B$. We use two known identities for products of independent variables, which follow from the moments: the product of variables with the distributions $\Gamma(b+c)$ and $\mathrm B(b,c)$ has the distribution $\Gamma(b)$, and the product of variables with the distributions $\mathrm B(b,c)$ and $\mathrm B(b+c,d)$ has the distribution $\mathrm B(b,c+d)$.
+Let $B\sim\mathrm B(1,a)$. As established above, $S$ admits a representation with exponent $a$ and limit $\Omega\in\oointerval0\infty$ if and only if $T\stackrel{d}{=}\Omega B$ with $\Omega$ independent of $B$.
 
-(i) For $u\in\R$,
+(i) For every $u\in\R$, since $|g_1^{\mathrm iu}|=1$ on $\oointerval0\infty$, the double integral
 \[
-\EE[B^{\mathrm iu}]=\frac{\Gamma(1+\mathrm iu)\,\Gamma(1+a)}{\Gamma(1+a+\mathrm iu)}\ne0 .
+\int_0^\infty\int_0^\infty g_1^{\mathrm iu}e^{-g_1}\,g_2^{a-1}e^{-g_2}\,dg_1\,dg_2
 \]
-So the characteristic function $\EE[\Omega^{\mathrm iu}]=\EE[T^{\mathrm iu}]/\EE[B^{\mathrm iu}]$ of $\log\Omega$ is determined by $S$. The mean follows from $\EE[B]=1/(a+1)$.
-
-(ii) The product of $Y$ with the distribution $\Gamma(a+1)$ and $B$ has the distribution $\Gamma(1)$, that is, the exponential distribution. So $YB/\Lambda$ has the survival function $\EE[e^{-\Lambda t}]$. If $\Lambda=\lambda$ is constant, then the joint distribution of $\Omega$ and the event $\{T>x\}$ has the density
+converges absolutely and equals $\Gamma(1+\mathrm iu)\,\Gamma(a)$ by Fubini's theorem. Applying the change of variables $(g_1,g_2)=(yx,\,y(1-x))$ (Jacobian $y$) rewrites the same integral as
 \[
-\frac{\lambda^{a+1}\omega^ae^{-\lambda\omega}}{\Gamma(a+1)}\Big(1-\frac x\omega\Big)^a=e^{-\lambda x}\,\frac{\lambda^{a+1}(\omega-x)^ae^{-\lambda(\omega-x)}}{\Gamma(a+1)},\qquad\omega>x .
+\int_0^\infty y^{a+\mathrm iu}e^{-y}\,dy\int_0^1 x^{\mathrm iu}(1-x)^{a-1}\,dx
+=\Gamma(1+a+\mathrm iu)\,\frac{\EE[B^{\mathrm iu}]}{a}.
 \]
-Division by $\PP(T>x)=e^{-\lambda x}$ gives the last statement.
-
-(iii) $T/\tau$ has the distribution $\mathrm B(1,A)$. For $a<A$ it is the distribution of the product of $B$ and an independent variable with the distribution $\mathrm B(1+a,A-a)$, whose mean is $(a+1)/(A+1)$. For $a=A$ we take $\Omega=\tau$. Let $a>A$, and suppose that $T=\Omega B$. Since $T\le\tau$ and $\PP(B>1-\eps)>0$ for all $\eps>0$, we have $\Omega\le\tau$ almost surely. But for $m\to\infty$
+Using $a\Gamma(a)=\Gamma(1+a)$, we obtain
 \[
-\EE\Big[\Big(\frac\Omega\tau\Big)^m\Big]=\frac{\EE[(T/\tau)^m]}{\EE[B^m]}=\frac{\Gamma(1+A)\,\Gamma(1+a+m)}{\Gamma(1+a)\,\Gamma(1+A+m)}\sim\frac{\Gamma(1+A)}{\Gamma(1+a)}\,m^{a-A}\to\infty,
+\Gamma(1+a+\mathrm iu)\,\EE[B^{\mathrm iu}]=\Gamma(1+\mathrm iu)\,\Gamma(1+a),\qquad u\in\R.
 \]
-which is a contradiction.
+Both factors on the left-hand side are finite, since $|\EE[B^{\mathrm iu}]|\le1$ and $|\Gamma(1+a+\mathrm iu)|\le\int_0^\infty y^a e^{-y}\,dy=\Gamma(1+a)<\infty$. On the right-hand side, $\Gamma(1+a)>0$ and $\Gamma(1+\mathrm iu)\ne0$ for all $u\in\R$: indeed, $\Gamma(1)=1$, and for $u\ne0$ combining $\Gamma(1+\mathrm iu)=\mathrm iu\,\Gamma(\mathrm iu)$ with Euler's reflection formula $\Gamma(z)\Gamma(1-z)=\pi/\sin(\pi z)$ at $z=\mathrm iu$ yields $|\Gamma(1+\mathrm iu)|^2=\pi u/\sinh(\pi u)>0$. Hence neither factor on the left-hand side vanishes, so
+\[
+\EE[B^{\mathrm iu}]=\frac{\Gamma(1+\mathrm iu)\,\Gamma(1+a)}{\Gamma(1+a+\mathrm iu)}\ne0,\qquad u\in\R.
+\]
+By independence, $\EE[T^{\mathrm iu}]=\EE[\Omega^{\mathrm iu}]\,\EE[B^{\mathrm iu}]$, so the ratio $\EE[\Omega^{\mathrm iu}]=\EE[T^{\mathrm iu}]/\EE[B^{\mathrm iu}]$ uniquely determines the characteristic function of $\log\Omega$ from $S$, and hence the distribution of $\Omega$. Finally, by Tonelli's theorem and independence, $\EE[T]=\EE[\Omega]\,\EE[B]$ in $\ocinterval0\infty$, and $\EE[B]=a\int_0^1 x(1-x)^{a-1}\,dx=1/(a+1)$ gives $\EE[\Omega]=(a+1)\,\EE[T]$.
 
-(iv) Let $B'$ have the distribution $\mathrm B(1,a')$. Then $Y'B'$ has the distribution $\mathrm B(1,a)$ of $B$. So $\Omega_aY'B'$ has the distribution of $T$, and by (i) $\Omega_aY'$ has the only possible distribution of $\Omega_{a'}$. Since $Y'\le1$, it is stochastically smaller than $\Omega_a$.
+(ii) Since $S(t)=\EE[e^{-\Lambda t}]$, we have $T\stackrel{d}{=}E/\Lambda$, where $E\sim\Gamma(1)$ is independent of $\Lambda$. Let $Y\sim\Gamma(a+1)$ and $B\sim\mathrm B(1,a)$ be independent of each other and of $\Lambda$. By the gamma--beta product identity with $(b,c)=(1,a)$, $YB\sim\Gamma(1)\stackrel{d}{=}E$, so $(Y/\Lambda)B\stackrel{d}{=}T$ with $Y/\Lambda$ independent of $B$. Thus $Y/\Lambda$ yields a representation with exponent $a$, which is unique by~(i). When $\Lambda=\lambda>0$ is constant, $\Omega\stackrel{d}{=}Y/\lambda$ follows $\Gamma(a+1,\lambda)$. For any fixed $x>0$, the joint density of $\Omega$ on the survival event $\{T>x\}$ is
+\[
+\frac{\lambda^{a+1}\omega^ae^{-\lambda\omega}}{\Gamma(a+1)}\Big(1-\frac x\omega\Big)^a
+=e^{-\lambda x}\,\frac{\lambda^{a+1}(\omega-x)^ae^{-\lambda(\omega-x)}}{\Gamma(a+1)},\qquad\omega>x.
+\]
+Dividing by $\PP(T>x)=e^{-\lambda x}$ shows that, conditionally on $\{T>x\}$, the remaining limit $\Omega-x$ has the same distribution $\Gamma(a+1,\lambda)$.
+
+(iii) Here $T/\tau\sim\mathrm B(1,A)$. For $a=A$, taking $\Omega=\tau$ deterministically gives $\PP(\Omega B>t)=(1-t/\tau)_+^A=S(t)$ and $\EE[\Omega]=\tau=\frac{a+1}{A+1}\,\tau$. For $a<A$, let $W\sim\mathrm B(a+1,A-a)$ be independent of $B\sim\mathrm B(1,a)$. By the beta--beta product identity with $(b,c,d)=(1,a,A-a)$, we have $BW\sim\mathrm B(1,A)\stackrel{d}{=}T/\tau$, so $\Omega=\tau W$ gives a representation with exponent $a$, and its mean is $\EE[\Omega]=\tau\,\frac{a+1}{(a+1)+(A-a)}=\frac{a+1}{A+1}\,\tau$.
+
+Suppose now that $a>A$ and, for contradiction, that $T\stackrel{d}{=}\Omega B$ with $\Omega\in\oointerval0\infty$ independent of $B\sim\mathrm B(1,a)$. We claim that $\Omega\le\tau$ almost surely. Indeed, if $\PP(\Omega>\tau)>0$, then $\PP(\Omega>\tau/(1-\delta))>0$ for some $\delta\in\oointerval01$ (since $\{\Omega>\tau\}=\bigcup_{n\ge2}\{\Omega>\tau/(1-1/n)\}$); since $\PP(B>1-\delta)=\delta^a>0$, independence yields
+\[
+\PP(T>\tau)=\PP(\Omega B>\tau)\ge\PP\big(\Omega>\tau/(1-\delta)\big)\,\PP(B>1-\delta)>0,
+\]
+contradicting $S(\tau)=0$. Therefore $\Omega/\tau\le1$ almost surely, so $\EE[(\Omega/\tau)^m]\le1$ for every integer $m\ge1$. On the other hand, for any $U\sim\mathrm B(1,c)$ and integer $m\ge1$,
+\[
+\EE[U^m]=c\int_0^1 u^m(1-u)^{c-1}\,du=\frac{\Gamma(m+1)\,\Gamma(1+c)}{\Gamma(1+c+m)}.
+\]
+By independence of $\Omega$ and $B$, the factor $\Gamma(m+1)$ cancels and we obtain
+\[
+\EE\Big[\Big(\frac\Omega\tau\Big)^m\Big]
+=\frac{\EE[(T/\tau)^m]}{\EE[B^m]}
+=\frac{\Gamma(1+A)}{\Gamma(1+a)}\,\frac{\Gamma(m+1+a)}{\Gamma(m+1+A)}.
+\]
+By Stirling's formula $\Gamma(z)\sim\sqrt{2\pi}\,z^{z-1/2}e^{-z}$ as $z\to\infty$,
+\[
+\frac{\Gamma(m+1+a)}{\Gamma(m+1+A)}
+\sim m^{a-A}\,\frac{(1+(1+a)/m)^{m+a+1/2}}{(1+(1+A)/m)^{m+A+1/2}}\,e^{A-a}
+\sim m^{a-A}\to\infty\qquad\text{as }m\to\infty,
+\]
+because $(1+c/m)^m\to e^c$ and $a>A$. This contradicts $\EE[(\Omega/\tau)^m]\le1$, proving that no representation exists for $a>A$.
+
+(iv) Let $a'\in\oointerval0a$, and let $B'\sim\mathrm B(1,a')$ and $Y'\sim\mathrm B(a'+1,a-a')$ be independent of each other and of $\Omega_a$. By the beta--beta product identity with $(b,c,d)=(1,a',a-a')$, $Y'B'\sim\mathrm B(1,a)\stackrel{d}{=}B$. Consequently, $(\Omega_aY')B'=\Omega_a(Y'B')\stackrel{d}{=}\Omega_aB\stackrel{d}{=}T$ with $\Omega_aY'$ independent of $B'$, so by~(i) the unique limit distribution at exponent $a'$ is that of $\Omega_aY'$. Because $Y'\in\oointerval01$ almost surely, we have $\Omega_aY'<\Omega_a$ almost surely, so $\PP(\Omega_{a'}>x)\le\PP(\Omega_a>x)$ for all $x>0$. Moreover,
+\[
+\PP(\Omega_a>x)-\PP(\Omega_{a'}>x)=\EE\big[\ind{\{\Omega_a>x\}}\,\PP(Y'\le x/\Omega_a\mid\Omega_a)\big].
+\]
+On the event $\{\Omega_a>x\}$ we have $x/\Omega_a\in\oointerval01$, and since $Y'$ has a strictly positive density on $\oointerval01$, $\PP(Y'\le x/\Omega_a\mid\Omega_a)>0$ on $\{\Omega_a>x\}$. Hence the inequality is strict whenever $\PP(\Omega_a>x)>0$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:test}]
-In both populations the lifetimes are independent with the survival function $S$, by Theorem~\ref{thm:exact}~(ii). So the distribution of the sample and of every function of it is the same.
+By Theorem~\ref{thm:exact}\,(ii), the marginal survival function of a single lifetime equals $S$ in both populations. For $n$ independent individuals, the joint distribution of $(T_1,\dots,T_n)$ is the $n$-fold product of the law determined by $S$ in both populations, and therefore every (deterministic or randomized) test statistic based on the sample has the same distribution under both populations.
 \end{proof}
 
-\begin{lemma}[Williamson~\cite{Williamson1956}, McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009}]\label{lem:williamson}
-Let $k\ge1$ be an integer, and let $s$ be a function on $\oointerval0\infty$ with $s(t)\to1$ for $t\to0$ and $s(t)\to0$ for $t\to\infty$. Then $s$ is $(k+1)$-monotone if and only if $s(t)=\EE[(1-t/\omega)_+^k]$ for a random variable $\omega\in\oointerval0\infty$. In this case
+\begin{lemma}[Williamson~\cite{Williamson1956}; McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009}]\label{lem:williamson}
+Let $k\ge1$ be an integer, and let $s\colon\oointerval0\infty\to\R$ satisfy $\lim_{t\downarrow0}s(t)=1$ and $\lim_{t\to\infty}s(t)=0$. Then $s$ is $(k+1)$-monotone if and only if there exists a random variable $\omega\in\oointerval0\infty$ such that $s(t)=\EE[(1-t/\omega)_+^k]$ for all $t>0$. In this case the distribution of $\omega$ is uniquely determined and satisfies
 \begin{equation}\label{eq:inversion}
-\PP(\omega>x)=\sum_{j=0}^k\frac{(-x)^j}{j!}\,s^{(j)}(x)\qquad\text{for }x>0,
+\PP(\omega>x)=\sum_{j=0}^k\frac{(-x)^j}{j!}\,s^{(j)}(x)\qquad\text{for all }x>0,
 \end{equation}
-where $s^{(k)}$ is the right-hand derivative.
+where $s^{(k)}$ denotes the right-hand derivative of $s^{(k-1)}$.
 \end{lemma}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bound}]
-Since $0<T<\infty$, every individual survival function tends to $1$ at $0$ and to $0$ at $\infty$, also if $\Omega=\infty$. So Lemma~\ref{lem:williamson} applies to every person: given the characteristics of the person, $T$ has the distribution of $\omega B$, where $B$ has the distribution $\mathrm B(1,k)$ and $\omega$ is independent of $B$. Since $T\le\Omega$ and $B$ takes values arbitrarily close to $1$ with positive probability, $\omega\le\Omega$. We choose $\omega$ for all persons in this way, with a conditional distribution that depends measurably on the characteristics by~\eqref{eq:inversion}. Then $S(t)=\EE[(1-t/\omega)_+^k]$ for the whole population, and Lemma~\ref{lem:williamson}, applied to $S$, shows that the right-hand side of~\eqref{eq:bound} is $\PP(\omega>x)$. This is at most $\PP(\Omega>x)$. Moreover, $\EE[\Omega]\ge\EE[\omega]=(k+1)\,\EE[T]$ by Theorem~\ref{thm:exact}~(i).
+Write $s_Z(t)\defeq\PP(T>t\mid Z)$ and $\Omega=\Omega(Z)=\inf\{t>0:s_Z(t)=0\}$. Because $T\in\oointerval0\infty$ almost surely, for almost every realization of $Z$ we have $\lim_{t\downarrow0}s_Z(t)=1$ and $\lim_{t\to\infty}s_Z(t)=0$ (whether $\Omega(Z)$ is finite or infinite), and by hypothesis $s_Z$ is $(k+1)$-monotone on $\oointerval0\infty$. Applying Lemma~\ref{lem:williamson} conditionally to each such $s_Z$ yields a unique probability measure $\nu_Z$ on $\oointerval0\infty$ such that
+\[
+s_Z(t)=\int_0^\infty\Big(1-\frac tw\Big)_+^k\,\nu_Z(dw)\qquad\text{for all }t>0,
+\]
+with tail function given for every $x>0$ by
+\begin{equation*}
+\nu_Z(\oointerval x\infty)=\sum_{j=0}^k\frac{(-x)^j}{j!}\,s_Z^{(j)}(x).
+\end{equation*}
 
-For the equality we replace the population by the persons with the limits $\omega$ and the survival functions $(1-t/\omega)_+^k$, which are $(k+1)$-monotone. The population has the same survival function $S$, and the proportion of the limits larger than $x$ is $\PP(\omega>x)$.
+We first verify that $Z\mapsto\nu_Z$ is a probability kernel. For every fixed $t>0$, the map $Z\mapsto s_Z(t)$ is measurable. Since $s_Z$ is $(k-1)$-times differentiable on $\oointerval0\infty$ and has a finite right-hand $k$-th derivative everywhere, every derivative $s_Z^{(j)}(x)$ ($1\le j\le k$) is the pointwise limit of right-hand difference quotients $\big(s_Z^{(j-1)}(x+1/n)-s_Z^{(j-1)}(x)\big)/(1/n)$ as $n\to\infty$. By induction on $j$, $Z\mapsto s_Z^{(j)}(x)$ is measurable for every $x>0$, and hence $Z\mapsto\nu_Z(\oointerval x\infty)$ is measurable for every $x>0$. Because the half-lines $\oointerval x\infty$ ($x>0$) form a $\pi$-system generating the Borel $\sigma$-field on $\oointerval0\infty$, $\nu_Z$ is a genuine probability kernel.
+
+Enlarging the probability space if necessary, let $\omega\in\oointerval0\infty$ be a random variable with conditional distribution $\PP(\omega\in\cdot\mid Z)=\nu_Z$. We claim that $\omega\le\Omega$ almost surely. When $\Omega(Z)=\infty$, this holds automatically because $\omega<\infty$. When $\Omega(Z)<\infty$, continuity of the convex function $s_Z$ implies $s_Z(\Omega(Z))=0$, so
+\[
+0=s_Z(\Omega(Z))=\int_0^\infty\Big(1-\frac{\Omega(Z)}w\Big)_+^k\,\nu_Z(dw).
+\]
+Since the integrand is strictly positive for $w>\Omega(Z)$, it follows that $\nu_Z(\oointerval{\Omega(Z)}\infty)=0$. Thus $\PP(\omega\le\Omega\mid Z)=1$ almost surely, and taking expectations yields $\omega\le\Omega$ almost surely.
+
+Taking expectations in $s_Z(t)=\EE[(1-t/\omega)_+^k\mid Z]$ gives the population representation
+\[
+S(t)=\EE[s_Z(t)]=\EE\Big[\Big(1-\frac t\omega\Big)_+^k\Big],\qquad t>0.
+\]
+By the sufficiency part of Lemma~\ref{lem:williamson}, $S$ is itself $(k+1)$-monotone and its inversion formula identifies the right-hand side of~\eqref{eq:bound} as $\PP(\omega>x)$ for every $x>0$. Since $\omega\le\Omega$ almost surely, we obtain
+\[
+\PP(\Omega>x)\ge\PP(\omega>x)=\sum_{j=0}^k\frac{(-x)^j}{j!}\,S^{(j)}(x)
+\]
+for every $x>0$, together with $\EE[\Omega]\ge\EE[\omega]=(k+1)\,\EE[T]$ by Theorem~\ref{thm:exact}\,(i).
+
+Finally, to prove sharpness, let $S$ be any survival function arising from a population of $(k+1)$-monotone individuals, and let $\omega\in\oointerval0\infty$ be the representing random variable constructed above. Consider the population in which each individual has limit $\tilde\Omega\defeq\omega$ and survival function $\tilde s(t)\defeq(1-t/\omega)_+^k$. Every $\tilde s$ is $(k+1)$-monotone (as noted after Definition~\ref{def:kmonotone}), the aggregate survival function is $\EE[\tilde s(t)]=\EE[(1-t/\omega)_+^k]=S(t)$, and $\PP(\tilde\Omega>x)=\PP(\omega>x)$ achieves equality in~\eqref{eq:bound} simultaneously for all $x>0$ as well as in $\EE[\tilde\Omega]=(k+1)\,\EE[T]$.
 \end{proof}
 
 \section*{Declarations}
