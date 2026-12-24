@@ -9,7 +9,7 @@ Studies of the limit of the human lifespan estimate the endpoint of the distribu
 
 ## Results
 
-Let $T$ be the remaining lifetime after a threshold age, with survival function $S$ and density $f$, and let $\Omega$ be the limit of a person, which is not observed. If a person with limit $\Omega$ has the survival function $(1-t/\Omega)_+^a$, for an exponent $a>0$, the population has the survival function
+Let $T$ be the remaining lifetime after a threshold age, with survival function $S$ and density $f$, and let $\Omega$ be the limit of a person, which is not observed. If a person with limit $\Omega$ has the survival function $(1-t/\Omega)_+^a$, for an exponent $a\gt 0$, the population has the survival function
 
 <p align="center">
   <picture>
@@ -19,16 +19,22 @@ Let $T$ be the remaining lifetime after a threshold age, with survival function 
   </picture>
 </p>
 
-The first three rows of the table invert this relation.
+Only the lifetimes $T$ are observed. The question is what they say about the limits $\Omega$, which nobody observes.
+
+![Every person has a finite limit, and the population has none](assets/lifespan-model.png)
+
+> Made for this page. A population after a threshold age with a constant force of mortality of $0.7$ per year, $S(t)=e^{-0.7t}$, and individual survival functions $(1-t/\Omega)_+$ (exponent $a=1$). By Theorem 1.1(ii), the limits then have the gamma distribution with shape $2$ and rate $0.7$, and a lifetime is the limit times an independent uniform variable. (a) 25 simulated persons, sorted by limit: each dies (dot) before reaching the limit (tick), and the limit is never observed. (b) The survival function of a person is a straight line that reaches $0$ at the limit. Averaged over the gamma distribution of the limits, these lines give the population curve $e^{-0.7t}$, which never reaches $0$.
+
+The first three rows of the table invert the relation between $S$ and the distribution of $\Omega$.
 
 | Individual survival function | Population | Distribution of the limits | Reference |
 | :--- | :--- | :--- | :--- |
-| $(1-t/\Omega)_+^a$ | any $S$ | at most one, with $\mathrm{E}[\Omega]=(a+1)\,\mathrm{E}[T]$ | Theorem 1.1(i) |
-| $(1-t/\Omega)_+^a$ | $S(t)=\mathrm{E}[e^{-\Lambda t}]$ | $\Omega$ has the distribution of $Y/\Lambda$, with $Y$ gamma with shape $a+1$ and independent of $\Lambda$; gamma with shape $a+1$ and rate $\lambda$ if $S(t)=e^{-\lambda t}$ | Theorem 1.1(ii) |
-| $(1-t/\Omega)_+^a$ | $S(t)=(1-t/\tau)_+^A$, $a<A$ | $\Omega/\tau$ has the beta distribution $\mathrm{B}(a+1,A-a)$ | Theorem 1.1(iii) |
-| $(k+1)$-monotone, otherwise arbitrary | any $S$ | the lower bound below, attained for every $S$ | Theorem 1.3 |
+| (1 − <i>t</i>/<i>Ω</i>)<sub>+</sub><sup><i>a</i></sup> | any <i>S</i> | at most one, with E[<i>Ω</i>] = (<i>a</i> + 1) E[<i>T</i>] | Theorem&nbsp;1.1(i) |
+| (1 − <i>t</i>/<i>Ω</i>)<sub>+</sub><sup><i>a</i></sup> | <i>S</i>(<i>t</i>) = E[e<sup>−<i>Λ</i><i>t</i></sup>] | <i>Ω</i> has the distribution of <i>Y</i>/<i>Λ</i>, with <i>Y</i> gamma with shape <i>a</i> + 1 and independent of <i>Λ</i>; gamma with shape <i>a</i> + 1 and rate <i>λ</i> if <i>S</i>(<i>t</i>) = e<sup>−<i>λ</i><i>t</i></sup> | Theorem&nbsp;1.1(ii) |
+| (1 − <i>t</i>/<i>Ω</i>)<sub>+</sub><sup><i>a</i></sup> | <i>S</i>(<i>t</i>) = (1 − <i>t</i>/<i>τ</i>)<sub>+</sub><sup><i>A</i></sup>, <i>a</i> < <i>A</i> | <i>Ω</i>/<i>τ</i> has the beta distribution B(<i>a</i> + 1, <i>A</i> − <i>a</i>) | Theorem&nbsp;1.1(iii) |
+| (<i>k</i> + 1)-monotone, otherwise arbitrary | any <i>S</i> | the lower bound below, attained for every <i>S</i> | Theorem&nbsp;1.3 |
 
-A survival function $s$ is $(k+1)$-monotone if $(-1)^js^{(j)}$ is nonnegative, nonincreasing, and convex for $j=0,\dots,k-1$. For $k=1$ this means that the remaining lifetime has a nonincreasing density. If every individual survival function is $(k+1)$-monotone, then for every $x>0$
+A survival function $s$ is $(k+1)$-monotone if $(-1)^js^{(j)}$ is nonnegative, nonincreasing, and convex for $j=0,\dots,k-1$. For $k=1$ this means that the remaining lifetime has a nonincreasing density. If every individual survival function is $(k+1)$-monotone, then for every $x\gt 0$
 
 <p align="center">
   <picture>
@@ -38,7 +44,7 @@ A survival function $s$ is $(k+1)$-monotone if $(-1)^js^{(j)}$ is nonnegative, n
   </picture>
 </p>
 
-Both bounds are attained, for every population, by the model above with $a=k$. For $k=1$ the first bound reads $\mathrm{P}(\Omega>x)\ge S(x)+x\,f(x)$.
+Both bounds are attained, for every population, by the model above with $a=k$. For $k=1$ the first bound reads $\mathrm{P}(\Omega\gt x)\ge S(x)+x\\,f(x)$.
 
 Two consequences go against intuition.
 
@@ -57,20 +63,22 @@ This figure complements the manuscript. It shows computed values and is not used
 
 ![Proportion of the persons whose limit exceeds x, in a population without limit and in a population with a limit](assets/individual-limits.png)
 
-> Figure 1 of the manuscript. Dashed: survival function $S(x)$ of the population. Solid: proportion $\mathrm{P}(\Omega>x)$ of the persons whose limit exceeds $x$, for several individual exponents $a$. Left: $S(x)=e^{-0.7x}$, a population without limit. Ten years after the threshold, $0.09\%$ of the persons are alive, while $0.73\%$ have a limit above ten years if $a=1$ and $8.2\%$ if $a=3$; the first value is the smallest that Theorem 1.3 allows. Right: $S(x)=(1-x/20)^{10}$, a population whose limit is $20$ years.
+> Figure 1 of the manuscript. Dashed: survival function $S(x)$ of the population. Solid: proportion $\mathrm{P}(\Omega\gt x)$ of the persons whose limit exceeds $x$, for several individual exponents $a$. Left: $S(x)=e^{-0.7x}$, a population without limit. Ten years after the threshold, $0.09\\%$ of the persons are alive, while $0.73\\%$ have a limit above ten years if $a=1$ and $8.2\\%$ if $a=3$; the first value is the smallest that Theorem 1.3 allows. Right: $S(x)=(1-x/20)^{10}$, a population whose limit is $20$ years.
 
 ## Reproduce the checks
 
 | Script | What it does |
 | :--- | :--- |
-| [`check_limits.py`](verification/check_limits.py) | Checks the representations of Theorem 1.1 and the inversion formula by quadrature, and the bound of Theorem 1.3 for random mixtures. |
+| [`check_limits.py`](verification/check_limits.py) | Checks the representations of Theorem&nbsp;1.1 and the inversion formula by quadrature, and the bound of Theorem&nbsp;1.3 for random mixtures. |
 | [`make_figure.py`](verification/make_figure.py) | Computes the curves of Figure 1 and prints their TikZ code. |
+| [`concept_figure.py`](verification/concept_figure.py) | Draws the figure of the model on this page. |
 
 ```sh
 cd verification
 python -m pip install -r requirements.txt
 python check_limits.py
 python make_figure.py
+python concept_figure.py
 ```
 
 Each script runs in a few seconds.
