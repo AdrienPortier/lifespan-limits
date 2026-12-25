@@ -33,6 +33,7 @@ The first three rows of the table invert the relation between $S$ and the distri
 | (1 − <i>t</i>/<i>Ω</i>)<sub>+</sub><sup><i>a</i></sup> | <i>S</i>(<i>t</i>) = E[e<sup>−<i>Λ</i><i>t</i></sup>] | <i>Ω</i> has the distribution of <i>Y</i>/<i>Λ</i>, with <i>Y</i> gamma with shape <i>a</i> + 1 and independent of <i>Λ</i>; gamma with shape <i>a</i> + 1 and rate <i>λ</i> if <i>S</i>(<i>t</i>) = e<sup>−<i>λ</i><i>t</i></sup> | Theorem&nbsp;1.1(ii) |
 | (1 − <i>t</i>/<i>Ω</i>)<sub>+</sub><sup><i>a</i></sup> | <i>S</i>(<i>t</i>) = (1 − <i>t</i>/<i>τ</i>)<sub>+</sub><sup><i>A</i></sup>, <i>a</i> < <i>A</i> | <i>Ω</i>/<i>τ</i> has the beta distribution B(<i>a</i> + 1, <i>A</i> − <i>a</i>) | Theorem&nbsp;1.1(iii) |
 | (<i>k</i> + 1)-monotone, otherwise arbitrary | any <i>S</i> | the lower bound below, attained for every <i>S</i> | Theorem&nbsp;1.3 |
+| force of mortality <i>m</i> with <i>m</i>′ ≤ <i>m</i><sup>2</sup>/<i>a</i>, otherwise arbitrary | any <i>S</i> | a lower bound for every real <i>a</i> > 0, attained for all <i>x</i> at once if <i>a</i> ≤ 1 | Theorem&nbsp;1.4 |
 
 A survival function $s$ is $(k+1)$-monotone if $(-1)^js^{(j)}$ is nonnegative, nonincreasing, and convex for $j=0,\dots,k-1$. For $k=1$ this means that the remaining lifetime has a nonincreasing density. If every individual survival function is $(k+1)$-monotone, then for every $x\gt 0$
 
@@ -46,6 +47,12 @@ A survival function $s$ is $(k+1)$-monotone if $(-1)^js^{(j)}$ is nonnegative, n
 
 Both bounds are attained, for every population, by the model above with $a=k$. For $k=1$ the first bound reads $\mathrm{P}(\Omega\gt x)\ge S(x)+x\\,f(x)$.
 
+**Individuals whose mortality increases rapidly (Theorem 1.4).** The bound above with $k=1$ requires a nonincreasing density of the individual lifetimes, that is, a force of mortality $m$ with $`m'\le m^2`$. This excludes persons whose mortality is still low and increases quickly. Theorem 1.4 replaces the condition by $`m'\le m^2/a`$, for any exponent $a>0$, and more generally by the convexity of $`s^{1/a}`$, where $s$ is the individual survival function. Then $`\mathrm{E}[\Omega]\ge(a+1)\,\mathrm{E}[T]`$. For $a\le1$, the distribution of the limits obtained by inverting $S$ with the exponent $a$ is a lower bound, and it is attained for all $x$ simultaneously. Small values of $a$ allow a rapid increase, and the condition covers the Gompertz model from an age that decreases with $a$.
+
+![Smallest possible proportion of persons whose limit exceeds x, in a Gompertz population](assets/gompertz-limits.png)
+
+> Figure 1 of the manuscript. A Gompertz population with the force of mortality $`0.06\,e^{0.1t}`$ at $t$ years after the threshold. Dashed: survival function of the population. Solid: smallest possible proportion of the persons whose limit exceeds $x$, when every individual force of mortality satisfies $`m'\le m^2/a`$ with $a=1/4$ or $a=1/2$.
+
 Two consequences go against intuition.
 
 - **A population without a limit can consist of persons who all have one.** If the force of mortality is constant, the lifetimes have the same distribution whether every person has a finite limit or nobody has one. No test based on lifetimes can tell the two situations apart (Corollary 1.2).
@@ -53,7 +60,7 @@ Two consequences go against intuition.
 
 The bound of Theorem 1.3 needs no parametric model, and the individual survival functions may differ in shape from person to person.
 
-![Structure of the proofs (Figure 2 of the manuscript)](assets/proof-structure.png)
+![Structure of the proofs (Figure 3 of the manuscript)](assets/proof-structure.png)
 
 A lifetime with the survival function $(1-t/\Omega)_+^a$ is the product of $\Omega$ and an independent beta variable. The distribution of the limits therefore follows from identities for products of beta and gamma variables, and its uniqueness from the Mellin transform. For the bound, the survival function of each person is written, by the inversion formula of Williamson, as a mixture of the functions $(1-t/\omega)_+^k$ with limits $\omega$ below the limit of the person.
 
@@ -63,20 +70,24 @@ This figure complements the manuscript. It shows computed values and is not used
 
 ![Proportion of the persons whose limit exceeds x, in a population without limit and in a population with a limit](assets/individual-limits.png)
 
-> Figure 1 of the manuscript. Dashed: survival function $S(x)$ of the population. Solid: proportion $\mathrm{P}(\Omega\gt x)$ of the persons whose limit exceeds $x$, for several individual exponents $a$. Left: $S(x)=e^{-0.7x}$, a population without limit. Ten years after the threshold, $0.09\\%$ of the persons are alive, while $0.73\\%$ have a limit above ten years if $a=1$ and $8.2\\%$ if $a=3$; the first value is the smallest that Theorem 1.3 allows. Right: $S(x)=(1-x/20)^{10}$, a population whose limit is $20$ years.
+> Figure 2 of the manuscript. Dashed: survival function $S(x)$ of the population. Solid: proportion $\mathrm{P}(\Omega\gt x)$ of the persons whose limit exceeds $x$, for several individual exponents $a$. Left: $S(x)=e^{-0.7x}$, a population without limit. Ten years after the threshold, $0.09\\%$ of the persons are alive, while $0.73\\%$ have a limit above ten years if $a=1$ and $8.2\\%$ if $a=3$; the first value is the smallest that Theorem 1.3 allows. Right: $S(x)=(1-x/20)^{10}$, a population whose limit is $20$ years.
 
 ## Reproduce the checks
 
 | Script | What it does |
 | :--- | :--- |
 | [`check_limits.py`](verification/check_limits.py) | Checks the representations of Theorem&nbsp;1.1 and the inversion formula by quadrature, and the bound of Theorem&nbsp;1.3 for random mixtures. |
-| [`make_figure.py`](verification/make_figure.py) | Computes the curves of Figure 1 and prints their TikZ code. |
+| [`gompertz.py`](verification/gompertz.py) | Checks the formula of Theorem&nbsp;1.4 for a Gompertz population: total mass, mean, and reconstruction of the population. |
+| [`make_figure_gompertz.py`](verification/make_figure_gompertz.py) | Computes the curves of Figure 1. |
+| [`make_figure.py`](verification/make_figure.py) | Computes the curves of Figure 2 and prints their TikZ code. |
 | [`concept_figure.py`](verification/concept_figure.py) | Draws the figure of the model on this page. |
 
 ```sh
 cd verification
 python -m pip install -r requirements.txt
 python check_limits.py
+python gompertz.py
+python make_figure_gompertz.py
 python make_figure.py
 python concept_figure.py
 ```

@@ -69,7 +69,7 @@
 \maketitle
 
 \begin{abstract}
-Statistical studies of human longevity typically estimate the upper endpoint of the population lifetime distribution. When lifespan limits vary across individuals, however, this population endpoint captures only the largest individual limit rather than the distribution of limits across the cohort. We investigate what population mortality reveals about the unobserved distribution of individual lifespan limits. In a parametric setting where an individual with finite limit $\omega$ has remaining-lifetime survival function $(1-t/\omega)_+^a$ for a fixed exponent $a>0$, the distribution of individual limits is uniquely determined by the population survival function $S$ and by $a$. For a population with a constant force of mortality $\lambda$ (a mortality plateau), the limits follow a gamma distribution with shape $a+1$ and rate $\lambda$, and this distribution is preserved conditionally among survivors at every age; for a generalized Pareto population with finite upper endpoint $\tau$ and shape parameter $-1/A$, a representation exists if and only if $a\le A$ and yields a scaled beta distribution with mean $\frac{a+1}{A+1}\,\tau$. Consequently, an unbounded population survival curve is statistically indistinguishable from a heterogeneous population in which every individual has a finite limit: no test based on observed lifetimes can separate the two hypotheses. Dropping all parametric assumptions on the individual distribution, we prove that whenever every individual remaining lifetime has a nonincreasing density, the proportion of individuals whose limit exceeds $x$ is at least $S(x)+xf(x)$, where $f$ is the population density. An analogous higher-order bound holds under $(k+1)$-monotone individual survival functions, and every such bound is attained simultaneously for all $x>0$ by a valid population.
+Statistical studies of human longevity typically estimate the upper endpoint of the population lifetime distribution. When lifespan limits vary across individuals, however, this population endpoint captures only the largest individual limit rather than the distribution of limits across the cohort. We investigate what population mortality reveals about the unobserved distribution of individual lifespan limits. In a parametric setting where an individual with finite limit $\omega$ has remaining-lifetime survival function $(1-t/\omega)_+^a$ for a fixed exponent $a>0$, the distribution of individual limits is uniquely determined by the population survival function $S$ and by $a$. For a population with a constant force of mortality $\lambda$ (a mortality plateau), the limits follow a gamma distribution with shape $a+1$ and rate $\lambda$, and this distribution is preserved conditionally among survivors at every age; for a generalized Pareto population with finite upper endpoint $\tau$ and shape parameter $-1/A$, a representation exists if and only if $a\le A$ and yields a scaled beta distribution with mean $\frac{a+1}{A+1}\,\tau$. Consequently, an unbounded population survival curve is statistically indistinguishable from a heterogeneous population in which every individual has a finite limit: no test based on observed lifetimes can separate the two hypotheses. Dropping all parametric assumptions on the individual distribution, we prove that whenever every individual remaining lifetime has a nonincreasing density, the proportion of individuals whose limit exceeds $x$ is at least $S(x)+xf(x)$, where $f$ is the population density. An analogous higher-order bound holds under $(k+1)$-monotone individual survival functions, and every such bound is attained simultaneously for all $x>0$ by a valid population. We then relax the assumption on the individuals. If the slope of every individual force of mortality $m$ satisfies $m'\le m^2/a$ for some $a\in\ocinterval01$, then the inversion with exponent $a$ still gives a lower bound for the distribution of the limits, which is attained for all $x>0$ simultaneously, and the mean limit is at least $a+1$ times the mean remaining lifetime. Small values of $a$ allow individual mortality to increase rapidly with age, and the assumption covers the Gompertz model from an age that decreases with $a$.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Limit of the human lifespan, old-age mortality, unobserved heterogeneity, mortality plateau, generalized Pareto distribution, Williamson transform, multiply monotone function.
@@ -82,7 +82,7 @@ Whether the human lifespan admits a finite upper bound remains a central empiric
 
 Even within a stratum defined by identical observed covariates, however, individuals differ markedly in genetic endowment, health history, and physiological reserve. In demography, unobserved heterogeneity has traditionally been modeled through multiplicative frailty~\cite{Vaupel1979}, under which individual hazards remain finite at every age and mortality selection can generate a population plateau~\cite{MissovVaupel2015}. A complementary viewpoint, introduced by Huang, Maller, Milholland, and Ning~\cite{HuangMaller2021}, assigns each individual a finite but unobserved lifespan limit $\Omega$ drawn from a population distribution; in their mixture model, every individual is subject to a hard cap while the population survival function remains unbounded. Once limits vary across individuals, the upper endpoint of the population lifetime distribution equals only the essential supremum of $\Omega$. Estimating a population endpoint therefore identifies the limit of the single most resilient individual (or the unboundedness of the support of $\Omega$), rather than where typical individual limits lie.
 
-This paper studies the inverse problem: given the population survival function $S$ above a high threshold age, what can be concluded about the distribution of the unobserved individual lifespan limits $\Omega$? Instead of postulating a prior distribution for $\Omega$ as in~\cite{HuangMaller2021}, we invert the population mixture directly. Our analysis proceeds in two stages. First, under a parametric power-law form for individual survival near the limit---corresponding to the generalized Pareto extreme-value family with negative shape parameter---we prove uniqueness of the limit distribution and obtain explicit closed-form inversions for exponential mixtures and generalized Pareto populations (Theorem~\ref{thm:exact}). As an immediate consequence, we show that a population displaying a mortality plateau or any completely monotone survival curve contains no statistical information capable of distinguishing finite individual limits from unbounded lifetimes (Corollary~\ref{cor:test}). Second, removing all parametric assumptions on the individual distributions, we draw on the theory of multiply monotone functions initiated by Williamson~\cite{Williamson1956} and cast in its modern inversion form by McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009} to establish sharp nonparametric lower bounds on $\PP(\Omega>x)$ and $\EE[\Omega]$ whenever individual survival curves are $(k+1)$-monotone (Theorem~\ref{thm:bound}).
+This paper studies the inverse problem: given the population survival function $S$ above a high threshold age, what can be concluded about the distribution of the unobserved individual lifespan limits $\Omega$? Instead of postulating a prior distribution for $\Omega$ as in~\cite{HuangMaller2021}, we invert the population mixture directly. Our analysis proceeds in two stages. First, under a parametric power-law form for individual survival near the limit---corresponding to the generalized Pareto extreme-value family with negative shape parameter---we prove uniqueness of the limit distribution and obtain explicit closed-form inversions for exponential mixtures and generalized Pareto populations (Theorem~\ref{thm:exact}). As an immediate consequence, we show that a population displaying a mortality plateau or any completely monotone survival curve contains no statistical information capable of distinguishing finite individual limits from unbounded lifetimes (Corollary~\ref{cor:test}). Second, removing all parametric assumptions on the individual distributions, we draw on the theory of multiply monotone functions initiated by Williamson~\cite{Williamson1956} and cast in its modern inversion form by McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009} to establish sharp nonparametric lower bounds on $\PP(\Omega>x)$ and $\EE[\Omega]$ whenever individual survival curves are $(k+1)$-monotone (Theorem~\ref{thm:bound}). The case $k=1$ requires that individual densities are nonincreasing, which excludes individuals whose mortality increases quickly. Theorem~\ref{thm:power} replaces this requirement by a one-parameter family of weaker conditions and gives a sharp bound for each of them.
 
 \subsection{Model, exact inversion, and non-identifiability}\label{sec:inversion}
 
@@ -181,6 +181,62 @@ For $k=1$, letting $f=-S'$ be the right-continuous population density and $\mu=f
 \end{equation}
 Thus the proportion of individuals who could potentially survive past $x$ is at least $1+x\mu(x)$ times the proportion who actually do so. Because the right-hand side of~\eqref{eq:k1} depends solely on observable population mortality, it provides a model-free lower bound on the distribution of individual limits.
 
+\subsection{Individuals with rapidly increasing mortality}\label{sec:power}
+
+The condition $\mu_{\mathrm{ind}}'\le\mu_{\mathrm{ind}}^2$ fails for an individual whose mortality is still low and increases quickly. In the Gompertz model, $\mu_{\mathrm{ind}}'=\theta\mu_{\mathrm{ind}}$ with $\theta$ close to $0.1$ per year, and the condition holds only from the age at which $\mu_{\mathrm{ind}}$ reaches $\theta$, that is, an annual force of mortality of about $10\%$. We now fix a real number $a>0$ and assume that the function $s^{1/a}$ is convex on $\oointerval0\infty$. If $s$ has a differentiable force of mortality $\mu_{\mathrm{ind}}$ on $\oointerval0\Omega$, then two differentiations of $s^{1/a}$ show that this convexity is equivalent to
+\begin{equation}\label{eq:slope}
+\mu_{\mathrm{ind}}'(t)\le\frac{\mu_{\mathrm{ind}}(t)^2}a,\qquad t\in\oointerval0\Omega .
+\end{equation}
+Equality holds for the power-law survival functions~\eqref{eq:individual}. The smaller $a$ is, the weaker the condition becomes, since $s^{1/a'}=(s^{1/a})^{a/a'}$ is convex for $a'\in\oointerval0a$. For $a=1$, the condition states that the individual density is nonincreasing. If $a=k$ is an integer, every $(k+1)$-monotone survival function satisfies it (Lemma~\ref{lem:minkowski}).
+
+\begin{mainresult}
+\begin{theorem}[Sharp lower bounds for every exponent]\label{thm:power}
+Let $a>0$, and suppose that $s$ is continuous and $s^{1/a}$ is convex on $\oointerval0\infty$ for almost every individual survival function $s$; otherwise the individual distributions are arbitrary.
+\begin{enumerate}
+\item[\textup{(i)}] $\EE[\Omega]\ge(a+1)\,\EE[T]$.
+\item[\textup{(ii)}] Let $0<a\le1$. Then $S$ admits a representation with exponent $a$, and its limit $\Omega_a$ satisfies
+\begin{equation}\label{eq:power}
+\PP(\Omega>x)\ge\PP(\Omega_a>x)\qquad\text{for every }x>0 .
+\end{equation}
+If $a<1$ and $\EE[T^{1-a}]<\infty$, then the function $G(t)\defeq\int_t^\infty(u-t)^{-a}S(u)\,du$ is finite and convex on $\oointerval0\infty$, and
+\begin{equation}\label{eq:weyl}
+\PP(\Omega_a>x)=\frac{\sin(\pi a)}{\pi a}\int_{\oointerval x\infty}w^a\,G''(dw),
+\end{equation}
+where $G''$ is the measure given by the second derivative of $G$.
+\item[\textup{(iii)}] Let $a\ge1$. Then $S$ is convex, and for every $x>0$ with $S(x)>0$, with $f(x)=-S'(x)$ and $\mu(x)=f(x)/S(x)$, where $S'$ is the right-hand derivative,
+\begin{equation}\label{eq:tangent}
+\PP(\Omega>x)\ge S(x)\Big(1+\frac{x\,\mu(x)}a\Big)^a .
+\end{equation}
+\end{enumerate}
+The bounds in \textup{(i)} and \textup{(ii)} are sharp: for every $S$ that admits a representation with exponent $a$, the population with survival functions~\eqref{eq:individual} and limits $\Omega_a$ satisfies the assumption and gives equality in \textup{(i)}, and, if $a\le1$, in~\eqref{eq:power} for all $x>0$ simultaneously. The bound~\eqref{eq:tangent} is the best one that depends only on $S(x)$ and $f(x)$.
+\end{theorem}
+\end{mainresult}
+
+For $a=1$, both \textup{(ii)} and \textup{(iii)} reduce to~\eqref{eq:k1}. Part~(ii) shows what survives when individual densities are allowed to increase: the population with exponent $a$ in Theorem~\ref{thm:exact} is extremal in the class defined by~\eqref{eq:slope}. For the exponential population $S(t)=e^{-\lambda t}$, the bound is the survival function of $\Gamma(a+1,\lambda)$, by Theorem~\ref{thm:exact}\,(ii). Letting $a\downarrow0$ gives back the trivial bound $\PP(\Omega>x)\ge S(x)$. In part~(iii), only the density of the population is needed, whereas~\eqref{eq:bound} uses $k$ derivatives of $S$.
+
+\begin{example}[Gompertz mortality]\label{ex:gompertz}
+Suppose that every individual has a Gompertz force of mortality $\mu_{\mathrm{ind}}(t)=m\,e^{\theta t}$ up to some random age, after which it may be arbitrary as long as~\eqref{eq:slope} holds. On the Gompertz part, \eqref{eq:slope} means $\mu_{\mathrm{ind}}(t)\ge a\theta$, so it suffices to check it at the threshold age. With $\theta=0.1$, the exponent $a=1$ requires $m\ge0.1$, and $a=\frac12$ requires $m\ge0.05$. Since mortality doubles in $\log(2)/\theta\approx6.9$ years, the threshold age can be chosen about $7$ years lower with $a=\frac12$ than with $a=1$.
+
+Figure~\ref{fig:gompertz} shows a population whose survival function is $S(t)=\exp(-\frac{m}{\theta}(e^{\theta t}-1))$ with $m=0.06$ and $\theta=0.1$, values chosen for illustration of mortality above the age of $80$. The mean remaining lifetime is $8.3$ years. The function $S$ is not convex near $0$, so no population of individuals with nonincreasing densities has this survival function, and Theorem~\ref{thm:bound} does not apply. Theorem~\ref{thm:power}\,(ii) applies for $a\le0.6$. With $a=\frac12$, the mean individual limit is at least $12.4$ years after the threshold. The proportion of individuals whose limit exceeds $20$ years, that is, an age of $100$ years, is at least $7.8\%$, whereas $2.2\%$ of the population survives to that age.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+% figure: output of verification/make_figure_gompertz.py
+\begin{tikzpicture}
+\begin{axis}[illustration, width=11cm, height=6.6cm, xlabel={years $x$ after the threshold}, ylabel={proportion}, xmin=0, xmax=30, ymin=0, ymax=1, legend style={at={(0.97,0.97)}, anchor=north east}]
+\addplot[reference] coordinates {(0,1.00000) (0.5,0.96971) (1,0.93885) (1.5,0.90746) (2,0.87560) (2.5,0.84331) (3,0.81065) (3.5,0.77768) (4,0.74446) (4.5,0.71107) (5,0.67758) (5.5,0.64407) (6,0.61063) (6.5,0.57734) (7,0.54430) (7.5,0.51161) (8,0.47935) (8.5,0.44763) (9,0.41654) (9.5,0.38619) (10,0.35666) (10.5,0.32805) (11,0.30044) (11.5,0.27392) (12,0.24856) (12.5,0.22443) (13,0.20158) (13.5,0.18006) (14,0.15991) (14.5,0.14116) (15,0.12381) (15.5,0.10786) (16,0.09331) (16.5,0.08012) (17,0.06826) (17.5,0.05768) (18,0.04833) (18.5,0.04012) (19,0.03299) (19.5,0.02686) (20,0.02164) (20.5,0.01724) (21,0.01357) (21.5,0.01056) (22,0.00811) (22.5,0.00614) (23,0.00459) (23.5,0.00338) (24,0.00244) (24.5,0.00174) (25,0.00122) (25.5,0.00084) (26,0.00057) (26.5,0.00037) (27,0.00024) (27.5,0.00015) (28,0.00009) (28.5,0.00006) (29,0.00003) (29.5,0.00002) (30,0.00001)};
+\addplot[seriesone, series] coordinates {(0,1.00000) (0.5,0.99144) (1,0.97912) (1.5,0.96448) (2,0.94788) (2.5,0.92952) (3,0.90952) (3.5,0.88797) (4,0.86496) (4.5,0.84055) (5,0.81484) (5.5,0.78790) (6,0.75982) (6.5,0.73070) (7,0.70065) (7.5,0.66979) (8,0.63823) (8.5,0.60611) (9,0.57359) (9.5,0.54079) (10,0.50789) (10.5,0.47504) (11,0.44240) (11.5,0.41015) (12,0.37844) (12.5,0.34745) (13,0.31732) (13.5,0.28822) (14,0.26026) (14.5,0.23359) (15,0.20831) (15.5,0.18452) (16,0.16229) (16.5,0.14169) (17,0.12273) (17.5,0.10544) (18,0.08980) (18.5,0.07579) (19,0.06336) (19.5,0.05244) (20,0.04294) (20.5,0.03478) (21,0.02784) (21.5,0.02201) (22,0.01718) (22.5,0.01323) (23,0.01004) (23.5,0.00751) (24,0.00553) (24.5,0.00400) (25,0.00285) (25.5,0.00199) (26,0.00136) (26.5,0.00092) (27,0.00060) (27.5,0.00039) (28,0.00024) (28.5,0.00015) (29,0.00009) (29.5,0.00005) (30,0.00003)};
+\addplot[seriestwo, series] coordinates {(0,1.00000) (0.5,0.99839) (1,0.99511) (1.5,0.99041) (2,0.98428) (2.5,0.97668) (3,0.96756) (3.5,0.95685) (4,0.94451) (4.5,0.93048) (5,0.91473) (5.5,0.89723) (6,0.87797) (6.5,0.85694) (7,0.83417) (7.5,0.80969) (8,0.78355) (8.5,0.75584) (9,0.72664) (9.5,0.69608) (10,0.66429) (10.5,0.63143) (11,0.59768) (11.5,0.56322) (12,0.52828) (12.5,0.49306) (13,0.45781) (13.5,0.42276) (14,0.38815) (14.5,0.35422) (15,0.32120) (15.5,0.28931) (16,0.25874) (16.5,0.22970) (17,0.20232) (17.5,0.17675) (18,0.15308) (18.5,0.13138) (19,0.11168) (19.5,0.09398) (20,0.07826) (20.5,0.06444) (21,0.05245) (21.5,0.04217) (22,0.03347) (22.5,0.02620) (23,0.02022) (23.5,0.01538) (24,0.01151) (24.5,0.00847) (25,0.00613) (25.5,0.00435) (26,0.00303) (26.5,0.00207) (27,0.00138) (27.5,0.00090) (28,0.00058) (28.5,0.00036) (29,0.00022) (29.5,0.00013) (30,0.00007)};
+\legend{$S(x)$, lower bound~\eqref{eq:power} for $a=\frac14$, lower bound~\eqref{eq:power} for $a=\frac12$}
+\end{axis}
+\end{tikzpicture}
+% end of figure
+\caption{Gompertz population with force of mortality $0.06\,e^{0.1t}$ at $t$ years after the threshold. Dashed: population survival function. Solid: smallest possible proportion of individuals whose limit exceeds $x$, when every individual force of mortality satisfies~\eqref{eq:slope} with $a=\frac14$ or $a=\frac12$.}\label{fig:gompertz}
+\end{figure}
+
+\subsection{Discussion of the assumptions}\label{sec:discussion}
+
 \begin{example}[Necessity of $(k+1)$-monotonicity]\label{ex:nonmonotone}
 The shape assumption in Theorem~\ref{thm:bound} cannot be dropped, even when the population survival function $S$ is completely monotone. Take $S(t)=e^{-\lambda t}$ ($\lambda>0$), for which the right-hand side of~\eqref{eq:bound} equals $e^{-\lambda x}\sum_{j=0}^k(\lambda x)^j/j!$.
 
@@ -190,13 +246,13 @@ Second,~\eqref{eq:bound} can fail strictly even when every individual has a cont
 \[
 \PP(\Omega_a>x)<\PP(\Omega_k>x)=e^{-\lambda x}\sum_{j=0}^k\frac{(\lambda x)^j}{j!}
 \]
-for every $x>0$, together with $\EE[\Omega_a]=(a+1)\,\EE[T]<(k+1)\,\EE[T]$. Hence~\eqref{eq:bound} depends on $(k+1)$-monotonicity at the individual level.
+for every $x>0$, together with $\EE[\Omega_a]=(a+1)\,\EE[T]<(k+1)\,\EE[T]$. Hence~\eqref{eq:bound} depends on $(k+1)$-monotonicity at the individual level. For $a\in\oointerval01$, this population is the extremal one of Theorem~\ref{thm:power}\,(ii).
 \end{example}
 
 \begin{remark}[Absence of a nonparametric upper bound and Williamson's theory]\label{rem:upper}
-No nontrivial nonparametric upper bound on $\PP(\Omega>x)$ exists to pair with Theorem~\ref{thm:bound}. Whenever $S(t)=\EE[e^{-\Lambda t}]$ is a mixture of exponentials, every individual survival function $e^{-\Lambda t}$ is completely monotone---hence $(k+1)$-monotone for every $k\ge1$---yet $\Omega=\infty$ almost surely, giving $\PP(\Omega>x)=1$ for all $x>0$. Likewise, if $S$ has a finite endpoint $\tau_S<\infty$, the trivial upper bound $\PP(\Omega>x)\le1$ on $\oointerval0{\tau_S}$ is attained when every individual shares the common limit $\Omega=\tau_S$ and survival function $s=S$.
+No nontrivial nonparametric upper bound on $\PP(\Omega>x)$ exists to pair with Theorems~\ref{thm:bound} and~\ref{thm:power}. Whenever $S(t)=\EE[e^{-\Lambda t}]$ is a mixture of exponentials, every individual survival function $e^{-\Lambda t}$ is completely monotone---hence $(k+1)$-monotone for every $k\ge1$---yet $\Omega=\infty$ almost surely, giving $\PP(\Omega>x)=1$ for all $x>0$. Likewise, if $S$ has a finite endpoint $\tau_S<\infty$, the trivial upper bound $\PP(\Omega>x)\le1$ on $\oointerval0{\tau_S}$ is attained when every individual shares the common limit $\Omega=\tau_S$ and survival function $s=S$.
 
-Methodologically, the uniqueness of representations with integer exponent $a=k$ and the inversion formula behind Theorem~\ref{thm:bound} go back to Williamson's characterization of multiply monotone functions~\cite{Williamson1956}; McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009} established the explicit probabilistic inversion formula in the context of Archimedean copulas and $\ell_1$-norm symmetric distributions. We are not aware of earlier applications of these tools to individual lifespan limits.
+Methodologically, the uniqueness of representations with integer exponent $a=k$ and the inversion formula behind Theorem~\ref{thm:bound} go back to Williamson's characterization of multiply monotone functions~\cite{Williamson1956}; McNeil and Ne\v{s}lehov\'a~\cite{McNeilNeslehova2009} established the explicit probabilistic inversion formula in the context of Archimedean copulas and $\ell_1$-norm symmetric distributions. For noninteger exponents, the inversion of products with beta random variables by Weyl fractional operators is known; see Hashorva~\cite{Hashorva2010}. The convexity criterion used in Theorem~\ref{thm:power}\,(ii), Proposition~\ref{prop:mixture} below, appears to be new. We are not aware of earlier applications of these tools to individual lifespan limits.
 \end{remark}
 
 \subsection{Numerical illustration}\label{sec:illustration}
@@ -245,7 +301,7 @@ The explicit limit distributions in Theorem~\ref{thm:exact} follow from two clas
 \]
 Hence $Y\sim\Gamma(b+c)$ and $U\sim\mathrm B(b,c)$ are independent, and their product $YU=G_1$ has distribution $\Gamma(b)$ (the \emph{gamma--beta product identity}). Introducing a third independent variable $G_3\sim\Gamma(d)$, the ratio $U_1\defeq G_1/(G_1+G_2)\sim\mathrm B(b,c)$ is independent of $(G_1+G_2,G_3)$, and hence independent of $U_2\defeq(G_1+G_2)/(G_1+G_2+G_3)\sim\mathrm B(b+c,d)$. Since $G_2+G_3\sim\Gamma(c+d)$ is independent of $G_1$, the same result gives $U_1U_2=G_1/(G_1+G_2+G_3)\sim\mathrm B(b,c+d)$ (the \emph{beta--beta product identity}).
 
-To prove the nonparametric lower bound in Theorem~\ref{thm:bound}, we disaggregate each $(k+1)$-monotone individual survival function via Lemma~\ref{lem:williamson} into a mixture of power-law curves with exponent $a=k$ and auxiliary limits $\omega$ bounded above by the true individual limit $\Omega$; aggregating over the population and re-applying Lemma~\ref{lem:williamson} to $S$ expresses the tail of $\omega$ directly in terms of derivatives of $S$. Figure~\ref{fig:scheme} summarizes the dependencies among these results.
+Theorem~\ref{thm:power} follows from a convexity criterion for representations with an exponent smaller than $1$ (Proposition~\ref{prop:mixture}). To prove the nonparametric lower bound in Theorem~\ref{thm:bound}, we disaggregate each $(k+1)$-monotone individual survival function via Lemma~\ref{lem:williamson} into a mixture of power-law curves with exponent $a=k$ and auxiliary limits $\omega$ bounded above by the true individual limit $\Omega$; aggregating over the population and re-applying Lemma~\ref{lem:williamson} to $S$ expresses the tail of $\omega$ directly in terms of derivatives of $S$. Figure~\ref{fig:scheme} summarizes the dependencies among these results.
 
 \begin{figure}[htbp]
 \centering
@@ -300,8 +356,19 @@ To prove the nonparametric lower bound in Theorem~\ref{thm:bound}, we disaggrega
 \node[result] (r4) at (14.40,-4.65) {\textbf{Sharp lower bound}\\
   Attained for every $S$\\
   Theorem~\ref*{thm:bound}};
+\node[analytic] (weyl) at (4.80,-6.20) {\textbf{Convexity criterion}\\
+  $s^{1/a}$ convex, $a<1$\\
+  Proposition~\ref*{prop:mixture}};
+\node[analytic] (cond2) at (9.60,-6.20) {\textbf{Conditional inversion}\\
+  Tangent line for $a\ge1$\\
+  Proof of Theorem~\ref*{thm:power}};
+\node[result] (r5) at (14.40,-6.20) {\textbf{Rapidly increasing mortality}\\
+  Sharp bound for every $a$\\
+  Theorem~\ref*{thm:power}};
 \begin{scope}[on background layer]
-  \node[panel, fit=(r1)(r2)(r3)(r4)] {};
+  \node[panel, fit=(r1)(r2)(r3)(r4)(r5)] {};
+  \draw[dependency] (weyl) -- (cond2);
+  \draw[dependency] (cond2) -- (r5);
   \draw[dependency] (rep.east) -- ++(0.4,0) |- (bg.west);
   \draw[dependency] (rep.east) -- ++(0.4,0) |- (mel.west);
   \draw[dependency] (bg) -- (expl);
@@ -312,7 +379,7 @@ To prove the nonparametric lower bound in Theorem~\ref{thm:bound}, we disaggrega
   \draw[dependency] (will) -- (cond);
   \draw[dependency] (cond) -- (r4);
 \end{scope}
-\begin{scope}[shift={(-1.90,-5.61)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
+\begin{scope}[shift={(-1.90,-6.60)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
   \draw[draw=black, very thick, fill=green!7!white, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
   \node at (0.4,1.69) {Result of the paper};
   \draw[draw=black!50, fill=green!12!white, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
@@ -431,9 +498,82 @@ for every $x>0$, together with $\EE[\Omega]\ge\EE[\omega]=(k+1)\,\EE[T]$ by Theo
 Finally, to prove sharpness, let $S$ be any survival function arising from a population of $(k+1)$-monotone individuals, and let $\omega\in\oointerval0\infty$ be the representing random variable constructed above. Consider the population in which each individual has limit $\tilde\Omega\defeq\omega$ and survival function $\tilde s(t)\defeq(1-t/\omega)_+^k$. Every $\tilde s$ is $(k+1)$-monotone (as noted after Definition~\ref{def:kmonotone}), the aggregate survival function is $\EE[\tilde s(t)]=\EE[(1-t/\omega)_+^k]=S(t)$, and $\PP(\tilde\Omega>x)=\PP(\omega>x)$ achieves equality in~\eqref{eq:bound} simultaneously for all $x>0$ as well as in $\EE[\tilde\Omega]=(k+1)\,\EE[T]$.
 \end{proof}
 
+\subsection*{Proof of Theorem~\ref{thm:power}}
+
+\begin{lemma}\label{lem:minkowski}
+Let $k\ge1$ be an integer, and let $s$ be a $(k+1)$-monotone survival function with $\lim_{t\downarrow0}s(t)=1$ and $\lim_{t\to\infty}s(t)=0$. Then $s^{1/k}$ is convex on $\oointerval0\infty$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:williamson}, $s(t)^{1/k}$ is the norm of the function $w\mapsto(1-t/w)_+$ in $L^k(\nu)$ for a probability measure $\nu$. The map $t\mapsto(1-t/w)_+$ is nonnegative and convex for every $w$. Minkowski's inequality gives the claim.
+\end{proof}
+
+The main step is the following criterion. For $a=1$, it is the case $k=1$ of Lemma~\ref{lem:williamson}.
+
+\begin{proposition}[Convexity criterion]\label{prop:mixture}
+Let $0<a<1$, and let $s$ be a nonincreasing function on $\oointerval0\infty$ with $\lim_{t\downarrow0}s(t)=1$, $\lim_{t\to\infty}s(t)=0$, and $s^{1/a}$ convex. Then there is a unique probability measure $\nu$ on $\oointerval0\infty$ such that
+\[
+s(t)=\int_0^\infty\Big(1-\frac tw\Big)_+^a\,\nu(dw)\qquad\text{for every }t>0 .
+\]
+\end{proposition}
+\begin{proof}
+Uniqueness follows from Theorem~\ref{thm:exact}\,(i). Let $h\defeq s^{1/a}$, which is convex, nonincreasing, and continuous on $\oointerval0\infty$.
+
+\emph{Step 1: bounded support.} Suppose first that $h$ vanishes on $\cointerval{b}\infty$ for some $b>0$. For $t>0$, let
+\[
+G(t)\defeq\int_t^\infty(u-t)^{-a}s(u)\,du=\int_0^\infty\Big(\frac{h(t+v)}v\Big)^a\,dv .
+\]
+We show that $G$ is convex. For $r>0$, the function $v\mapsto h(t+v)/v$ is nonincreasing on $\oointerval0\infty$, strictly where it is positive, so it exceeds $r$ exactly on an interval $\oointerval0{V_r(t)}$ (empty if $h(t)=0$, with $V_r(t)=0$). The layer-cake formula gives
+\[
+G(t)=\int_0^\infty a\,r^{a-1}\,V_r(t)\,dr .
+\]
+The number $u=t+V_r(t)$ is the solution of
+\[
+u-\frac{h(u)}r=t .
+\]
+The left-hand side is a continuous, strictly increasing, concave function of $u$. Its inverse is therefore convex in $t$, and so is $V_r(t)=u-t$. Hence $G$ is convex. It is also nonincreasing, and it vanishes on $\cointerval b\infty$. Let $G''$ be the nonnegative measure given by its second derivative on $\oointerval0\infty$. Then $G''(\oointerval b\infty)=0$ and $G(t)=\int_{\oointerval t\infty}(w-t)\,G''(dw)$ for $t>0$.
+
+Set $\rho\defeq\frac{\sin(\pi a)}{\pi a}\,G''$ and $\tilde s(t)\defeq\int_{\oointerval t\infty}(w-t)^a\,\rho(dw)$. For $w>t$, the beta integral gives
+\[
+\int_t^w(u-t)^{-a}(w-u)^a\,du=(w-t)\,\Gamma(1-a)\,\Gamma(1+a)=\frac{\pi a}{\sin(\pi a)}\,(w-t).
+\]
+By Tonelli's theorem, $\int_t^\infty(u-t)^{-a}\tilde s(u)\,du=G(t)$ for every $t>0$. The functions $s$ and $\tilde s$ thus have the same transform. We multiply this transform by $(t-x)^{a-1}$ and integrate over $t>x$. Since $\int_x^u(t-x)^{a-1}(u-t)^{-a}\,dt=\Gamma(a)\Gamma(1-a)$, we obtain $\int_x^\infty s(u)\,du=\int_x^\infty\tilde s(u)\,du<\infty$ for every $x>0$. Both functions are nonincreasing and right-continuous, so $s=\tilde s$. Finally, let $\nu(dw)\defeq w^a\rho(dw)$. Then $s(t)=\int(1-t/w)_+^a\,\nu(dw)$, and monotone convergence as $t\downarrow0$ gives $\nu(\oointerval0\infty)=1$.
+
+\emph{Step 2: general case.} If $h>0$ on $\oointerval0\infty$, let $h_n\defeq(h-h(n))_+/(1-h(n))$ for integers $n$ with $h(n)<1$. Each $h_n$ is convex and nonincreasing, has the limit $1$ at $0^+$, and vanishes on $\cointerval n\infty$. By Step~1, $s_n\defeq h_n^a$ is represented by a probability measure $\nu_n$, and $s_n\to s$ pointwise. For $t>0$,
+\[
+\nu_n(\ocinterval0t)\le1-s_n(t),\qquad\nu_n(\oointerval{2t}\infty)\le2^a\,s_n(t).
+\]
+The limits of the right-hand sides as $n\to\infty$ are arbitrarily small for small $t$ and for large $t$, respectively. The sequence $(\nu_n)$ is therefore tight on $\oointerval0\infty$, and a subsequence converges weakly to a probability measure $\nu$. The function $w\mapsto(1-t/w)_+^a$ is bounded and continuous, so $\nu$ represents $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Let $s_Z$ denote the individual survival function and $h_Z\defeq s_Z^{1/a}$. As in the proof of Theorem~\ref{thm:bound}, $s_Z(0^+)=1$ and $s_Z(\infty)=0$ almost surely.
+
+(i) We may assume that $\Omega<\infty$ almost surely. The function $h_Z$ is convex with $h_Z(0^+)=1$ and $h_Z(\Omega)=0$, so $h_Z(t)\le(1-t/\Omega)_+$. Hence $s_Z(t)\le(1-t/\Omega)_+^a$, and integration gives $\EE[T\mid Z]\le\Omega/(a+1)$.
+
+(ii) By Proposition~\ref{prop:mixture} or, for $a=1$, Lemma~\ref{lem:williamson}, for almost every $Z$ there is a unique probability measure $\nu_Z$ on $\oointerval0\infty$ with $s_Z(t)=\int(1-t/w)_+^a\,\nu_Z(dw)$. The map $\nu\mapsto(\int(1-t/w)_+^a\,\nu(dw))_{t\in\mathbb Q,\,t>0}$ is continuous for the weak convergence and injective on the Polish space of probability measures on $\oointerval0\infty$. By the Lusin--Souslin theorem~\cite[Theorem~15.1]{Kechris1995}, its inverse is measurable on its image, so $\nu_Z$ is a probability kernel. Let $\omega$ have the conditional distribution $\nu_Z$ given $Z$. As in the proof of Theorem~\ref{thm:bound}, $s_Z(\Omega)=0$ implies $\omega\le\Omega$ almost surely. Taking expectations, we obtain $S(t)=\EE[(1-t/\omega)_+^a]$. Hence $\omega$ has the distribution of $\Omega_a$, by the uniqueness in Theorem~\ref{thm:exact}\,(i), and~\eqref{eq:power} follows.
+
+Let $a<1$ and $\EE[T^{1-a}]<\infty$. Since $T$ has the distribution of $\Omega_aB$ with $B\sim\mathrm B(1,a)$ independent of $\Omega_a$, $\EE[\Omega_a^{1-a}]<\infty$. By Tonelli's theorem and the beta integral of the proof of Proposition~\ref{prop:mixture},
+\[
+G(t)=\frac{\pi a}{\sin(\pi a)}\,\EE\big[\Omega_a^{-a}(\Omega_a-t)_+\big]<\infty .
+\]
+This function is convex, and its second derivative is the measure $\frac{\pi a}{\sin(\pi a)}\,w^{-a}\,\PP(\Omega_a\in dw)$, which gives~\eqref{eq:weyl}.
+
+(iii) For $a\ge1$, $s_Z=h_Z^a$ is convex, so $S$ is convex. Let $f_Z(x)\ge0$ be minus the right-hand derivative of $s_Z$ at $x$. By monotone convergence of the difference quotients, $f(x)=\EE[f_Z(x)]$. Let $\Omega>x$, that is, $s_Z(x)>0$. The tangent to $h_Z$ at $x$, evaluated at $0$, gives
+\[
+1\ge h_Z(x)-x\,h_Z'(x)=h_Z(x)\Big(1+\frac{x\,f_Z(x)}{a\,s_Z(x)}\Big),
+\]
+where $h_Z'$ is the right-hand derivative. With $\phi(u)\defeq(1+xu/a)^a$, we obtain $\ind{\{\Omega>x\}}\ge s_Z(x)\,\phi\big(f_Z(x)/s_Z(x)\big)$, where the right-hand side is $0$ if $s_Z(x)=0$. The function $\phi$ is convex, and $f_Z(x)=0$ if $s_Z(x)=0$. Jensen's inequality for the probability measure with density $s_Z(x)/S(x)$ yields
+\[
+\PP(\Omega>x)\ge S(x)\,\EE\Big[\frac{s_Z(x)}{S(x)}\,\phi\Big(\frac{f_Z(x)}{s_Z(x)}\Big)\Big]\ge S(x)\,\phi\Big(\frac{f(x)}{S(x)}\Big),
+\]
+which is~\eqref{eq:tangent}.
+
+\emph{Sharpness.} For~\eqref{eq:individual}, $s^{1/a}=(1-t/\Omega)_+$ is convex, and $\EE[\Omega_a]=(a+1)\EE[T]$ by Theorem~\ref{thm:exact}\,(i). This proves the claims on (i) and~(ii). For~\eqref{eq:tangent}, let $p\in\ocinterval01$ and $m>0$ be such that $q\defeq p(1+xm/a)^a\le1$. Let a proportion $q$ of the population have the limit $x+a/m$, let the others have the limit $x/2$, and let all the survival functions be given by~\eqref{eq:individual}. Then $S(x)=q\,(1-\frac x{x+a/m})^a=p$ and $\mu(x)=\frac a{(x+a/m)-x}=m$, and $\PP(\Omega>x)=q$. If $\mu(x)=0$, the right-hand side of~\eqref{eq:tangent} is $S(x)$, which is approached as $m\downarrow0$.
+\end{proof}
+
 \section*{Declarations}
 
-\paragraph{Code and data availability.} No data were used. The manuscript source and the programs \texttt{check\_limits.py} (checking the representations and inversion formula by quadrature and the bound~\eqref{eq:k1} for random mixtures) and \texttt{make\_figure.py} (computing the values in Figure~\ref{fig:example}) are available in the folder \texttt{verification} at \url{https://github.com/AdrienPortier/lifespan-limits}. The proofs do not depend on them.
+\paragraph{Code and data availability.} No data were used. The manuscript source and the programs are available at \url{https://github.com/AdrienPortier/lifespan-limits}. In the folder \texttt{verification}, \texttt{check\_limits.py} checks the representations and the inversion formula by quadrature, and the bound~\eqref{eq:k1} for random mixtures. The program \texttt{gompertz.py} checks formula~\eqref{eq:weyl} for a Gompertz population. The values in Figures~\ref{fig:gompertz} and~\ref{fig:example} are computed by \texttt{make\_figure\_gompertz.py} and \texttt{make\_figure.py}. The proofs do not depend on these programs.
 
 \paragraph{Funding.} This work received no external funding.
 
@@ -456,10 +596,20 @@ J.~J.~Einmahl, J.~H.~J.~Einmahl, and L.~de~Haan,
 \emph{Limits to human life span through extreme value theory},
 J. Amer. Statist. Assoc. \textbf{114} (2019), no.~527, 1075--1080.
 
+\bibitem{Hashorva2010}
+E.~Hashorva,
+\emph{On beta-product convolutions},
+Scand. Actuar. J. \textbf{2013} (2013), no.~1, 69--83.
+
 \bibitem{HuangMaller2021}
 F.~Huang, R.~Maller, B.~Milholland, and X.~Ning,
 \emph{A mixture model incorporating individual heterogeneity in human lifetimes},
 Preprint, bioRxiv 2021.01.29.428902, 2021.
+
+\bibitem{Kechris1995}
+A.~S.~Kechris,
+\emph{Classical Descriptive Set Theory},
+Grad. Texts in Math. 156, Springer, New York, 1995.
 
 \bibitem{McNeilNeslehova2009}
 A.~J.~McNeil and J.~Ne\v{s}lehov\'a,
