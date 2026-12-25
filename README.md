@@ -9,7 +9,7 @@ Studies of the limit of the human lifespan estimate the endpoint of the distribu
 
 ## Results
 
-Let $T$ be the remaining lifetime after a threshold age, with survival function $S$ and density $f$, and let $\Omega$ be the limit of a person, which is not observed. If a person with limit $\Omega$ has the survival function $(1-t/\Omega)_+^a$, for an exponent $a\gt 0$, the population has the survival function
+Let $T$ be the remaining lifetime after a threshold age, with survival function $S$ and density $f$, and let $\Omega$ be the limit of a person, which is not observed. If a person with limit $\Omega$ has the survival function $`(1-t/\Omega)_+^a`$, for an exponent $a\gt 0$, the population has the survival function
 
 <p align="center">
   <picture>
@@ -62,7 +62,7 @@ The bound of Theorem 1.3 needs no parametric model, and the individual survival 
 
 ![Structure of the proofs (Figure 3 of the manuscript)](assets/proof-structure.png)
 
-A lifetime with the survival function $(1-t/\Omega)_+^a$ is the product of $\Omega$ and an independent beta variable. The distribution of the limits therefore follows from identities for products of beta and gamma variables, and its uniqueness from the Mellin transform. For the bound, the survival function of each person is written, by the inversion formula of Williamson, as a mixture of the functions $(1-t/\omega)_+^k$ with limits $\omega$ below the limit of the person.
+A lifetime with the survival function $`(1-t/\Omega)_+^a`$ is the product of $\Omega$ and an independent beta variable. The distribution of the limits therefore follows from identities for products of beta and gamma variables, and its uniqueness from the Mellin transform. For the bound, the survival function of each person is written, by the inversion formula of Williamson, as a mixture of the functions $`(1-t/\omega)_+^k`$ with limits $\omega$ below the limit of the person.
 
 ## Illustration
 
