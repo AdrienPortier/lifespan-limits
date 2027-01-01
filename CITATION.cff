@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "The Distribution of Individual Lifespan Limits from Population Mortality: Exact Inversion and Sharp Bounds"
+type: software
+authors:
+  - family-names: Portier
+    given-names: Adrien
+    affiliation: "UCLouvain, Belgium"
+    orcid: "https://orcid.org/0009-0008-5975-0419"
+date-released: "2027-01-01"
+license: Apache-2.0
+repository-code: "https://github.com/AdrienPortier/lifespan-limits"
+url: "https://github.com/AdrienPortier/lifespan-limits"
+identifiers:
+  - type: url
+    value: "https://github.com/AdrienPortier/lifespan-limits"
+    description: "Repository"
+keywords:
+  - longevity
+  - mortality
+  - actuarial science
+  - demography
+  - survival analysis
+  - frailty
+preferred-citation:
+  type: generic
+  title: "The Distribution of Individual Lifespan Limits from Population Mortality: Exact Inversion and Sharp Bounds"
+  authors:
+    - family-names: Portier
+      given-names: Adrien
+      affiliation: "UCLouvain, Belgium"
+      orcid: "https://orcid.org/0009-0008-5975-0419"
+  year: 2027
+  month: 1
+  url: "https://github.com/AdrienPortier/lifespan-limits"
+  notes: "Preprint"

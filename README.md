@@ -1,9 +1,11 @@
 # The Distribution of Individual Lifespan Limits from Population Mortality: Exact Inversion and Sharp Bounds
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/lifespan-limits.pdf)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Studies of the limit of the human lifespan estimate the endpoint of the distribution of lifetimes in a population. If the limits differ from person to person, this endpoint is only the largest individual limit. The [manuscript](paper/lifespan-limits.pdf) asks what the mortality of a population says about the limits of the individuals. This repository contains the [LaTeX source](paper/lifespan-limits.tex) and the scripts that check the formulas and compute the figure.
 
@@ -49,7 +51,7 @@ Both bounds are attained, for every population, by the model above with $a=k$. F
 
 ![Idea of the lower bound for one individual](assets/bound-idea.png)
 
-> Figure 1 of the manuscript. The idea for $k=1$. If the density of a lifetime is nonincreasing and the limit exceeds $x$, the rectangle of width $x$ and height $f(x)$ lies below the density to the left of $x$, and the area to the right of $x$ is $S(x)$. The two areas do not overlap, so their sum is at most $1$. The average over the individuals gives the bound.
+> Figure 1 of the manuscript. The idea for $k=1$. If the density of a lifetime is nonincreasing and the limit exceeds $x$, the rectangle of width $x$ and height $`f_{\mathrm{ind}}(x)`$ lies below the density $`f_{\mathrm{ind}}`$ of this person to the left of $x$, and the area to the right of $x$ is the survival probability $s(x)$. The two areas do not overlap, so their sum is at most $1$. The average over the individuals gives the bound.
 
 **Individuals whose mortality increases rapidly (Theorem 4.1).** The bound above with $k=1$ requires a nonincreasing density of the individual lifetimes, that is, a force of mortality $m$ with $`m'\le m^2`$. This excludes persons whose mortality is still low and increases quickly. Theorem 4.1 replaces the condition by $`m'\le m^2/a`$, for any exponent $a>0$, and more generally by the convexity of $`s^{1/a}`$, where $s$ is the individual survival function. Then $`\mathrm{E}[\Omega]\ge(a+1)\,\mathrm{E}[T]`$. For $a\le1$, the distribution of the limits obtained by inverting $S$ with the exponent $a$ is a lower bound, and it is attained for all $x$ simultaneously. Small values of $a$ allow a rapid increase, and the condition covers the Gompertz model beyond an age that is higher for larger $a$.
 
@@ -76,7 +78,7 @@ This figure complements the manuscript. It shows computed values and is not used
 
 > Figure 3 of the manuscript. Dashed: survival function $S(x)$ of the population. Solid: proportion $\mathrm{P}(\Omega\gt x)$ of the persons whose limit exceeds $x$, for several individual exponents $a$. Left: $S(x)=e^{-0.7x}$, a population without limit. Ten years after the threshold, $0.09\\%$ of the persons are alive, while $0.73\\%$ have a limit above ten years if $a=1$ and $8.2\\%$ if $a=3$; the first value is the smallest that Theorem 3.1 allows. Right: $S(x)=(1-x/20)^{10}$, a population whose limit is $20$ years.
 
-## Reproduce the checks
+## Reproduce the results
 
 | Script | What it does |
 | :--- | :--- |
@@ -98,20 +100,29 @@ python concept_figure.py
 
 Each script runs in a few seconds.
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf lifespan-limits.tex
 ```
 
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has not checked every step of the proofs. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+
 ## Citation
 
 ```bibtex
-@misc{portier2026lifespan,
+@misc{portier2027lifespan,
   title  = {The Distribution of Individual Lifespan Limits from Population Mortality: Exact Inversion and Sharp Bounds},
   author = {Portier, Adrien},
-  year   = {2026},
-  note   = {Preprint}
+  year   = {2027},
+  note   = {Preprint},
+  url    = {https://github.com/AdrienPortier/lifespan-limits}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).
